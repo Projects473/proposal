@@ -763,6 +763,105 @@ html{scroll-padding-top:100px}
 .hero .btn{font-size:clamp(17px,1.4vw,19px)!important;padding:13px 26px!important}
 @media (max-width:420px){.hero .headline{font-size:48px!important}.hero .sub{font-size:21px!important}}
 
+/* ===== Custom plan builder ===== */
+.sp .cp{margin-top:28px;scroll-margin-top:110px}
+.sp .cp-card{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:#000;color:#f5f5f7;border-radius:22px;padding:clamp(28px,4vw,44px)}
+.sp .cp-eyebrow{font-size:14px;font-weight:600;color:#2997ff;margin-bottom:6px}
+.sp .cp-card h3{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.sp .cp-lede{color:#a1a1a6;font-size:17px;margin-top:10px;max-width:52ch}
+.sp .cp-lede b{color:#f5f5f7}
+.sp .cp-open{flex:none}
+.sp .cp-builder{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;margin-top:20px}
+.sp .cp-builder[hidden]{display:none!important}
+.sp .cp-group{border:0;margin:0 0 26px;padding:0}
+.sp .cp-group legend{font-size:21px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px;padding:0}
+.sp .cp-item{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid #d2d2d7;border-radius:16px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.sp div.cp-item{cursor:default}
+.sp .cp-item:hover{border-color:#86868b}
+.sp .cp-item.on{border-color:#0071e3;box-shadow:0 0 0 1px #0071e3}
+.sp .cp-txt{display:grid;gap:2px;min-width:0}
+.sp .cp-name{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.sp .cp-desc{font-size:14px;color:#6e6e73;line-height:1.35}
+.sp .cp-price{font-size:15px;color:#1d1d1f;white-space:nowrap}
+.sp .cp-item.on .cp-price{color:#0066cc;font-weight:600}
+.sp .cp-switch{width:44px;height:26px;border-radius:13px;background:#e8e8ed;position:relative;transition:background .2s;flex:none}
+.sp .cp-switch i{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sp .cp-item.on .cp-switch{background:#0071e3}
+.sp .cp-item.on .cp-switch i{transform:translateX(18px)}
+.sp .cp-step{display:flex;align-items:center;gap:4px;background:#f5f5f7;border-radius:980px;padding:3px}
+.sp .cp-step button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;font:inherit;font-size:20px;line-height:1;color:#0071e3;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sp .cp-step button:disabled{color:#c7c7cc;cursor:default;box-shadow:none;background:transparent}
+.sp .cp-step span{min-width:26px;text-align:center;font-weight:600}
+.sp .cp-sum{position:sticky;top:112px;background:#f5f5f7;border-radius:22px;padding:24px}
+.sp .cp-sum-label{font-size:14px;color:#6e6e73;font-weight:600}
+.sp .cp-total{font-size:48px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.sp .cp-total small{font-size:17px;font-weight:600;color:#6e6e73;letter-spacing:0}
+.sp .cp-meter{height:8px;border-radius:4px;background:#e8e8ed;margin-top:14px;overflow:hidden}
+.sp .cp-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0071e3,#2997ff);border-radius:4px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.sp .cp-range{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#6e6e73;margin-top:6px}
+.sp .cp-range span:nth-child(2){color:#1d1d1f;font-weight:600}
+.sp .cp-lines{margin:18px 0 0;display:grid;gap:8px;font-size:14px;max-height:300px;overflow:auto;border-top:1px solid #d2d2d7;padding-top:14px}
+.sp .cp-lines div{display:flex;justify-content:space-between;gap:12px}
+.sp .cp-lines dt span{display:block;font-size:12px;color:#6e6e73;margin-top:2px}
+.sp .cp-lines dt .num{display:inline;font-size:14px;color:#6e6e73}
+.sp .cp-lines dd{margin:0;font-weight:600;white-space:nowrap}
+.sp .cp-send{display:grid;gap:8px;margin-top:18px}
+.sp .cp-send .btn{width:100%;font-size:15px!important}
+.sp .cp-contact{font-size:12px;color:#6e6e73;margin-top:10px;text-align:center}
+.sp .cp-reset{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-size:14px;color:#0066cc;cursor:pointer}
+.sp .cp-fine{font-size:12px;color:#6e6e73;margin-top:12px;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.sp .cp-meter i,.sp .cp-switch,.sp .cp-switch i{transition:none}}
+@media (max-width:900px){
+  .sp .cp-builder{grid-template-columns:1fr}
+  .sp .cp-sum{position:sticky;top:auto;bottom:10px;order:2;box-shadow:0 10px 40px rgba(0,0,0,.18);background:rgba(245,245,247,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .sp .cp-lines{max-height:140px}
+  .sp .cp-total{font-size:40px}
+}
+@media (max-width:560px){
+  .sp .cp-item{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .sp .cp-price{grid-column:1;grid-row:2}
+  .sp .cp-switch,.sp .cp-step{grid-column:2;grid-row:1/3}
+}
+/* Custom plan on phones: slim sticky total, full summary after the options */
+.sp .cp-mini{display:none}
+@media (max-width:900px){
+  .sp .cp-sum{position:static!important;box-shadow:none!important;background:#f5f5f7!important;backdrop-filter:none!important}
+  .sp .cp-lines{max-height:none}
+  .sp .cp-mini{display:flex;align-items:center;gap:10px;position:sticky;bottom:12px;z-index:5;margin-top:4px;background:rgba(29,29,31,.92);color:#fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:980px;padding:10px 12px 10px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .sp .cp-mini span{font-size:13px;color:#a1a1a6}
+  .sp .cp-mini b{font-size:19px;font-weight:700;letter-spacing:-.02em}
+  .sp .cp-mini a{margin-left:auto;background:#0071e3;color:#fff;border-radius:980px;padding:8px 14px;font-size:14px;white-space:nowrap}
+}
+@media (max-width:900px){
+  .sp .cp-mini{margin-right:58px}
+  .sp .cp-mini b{white-space:nowrap}
+}
+@media (max-width:430px){.sp .cp-mini span{display:none}.sp .cp-mini{padding-left:18px}}
+
+/* Featured Custom card in the plan row */
+.sp #pricing .wrap{max-width:1320px}
+@media (min-width:1101px){.sp .plans{grid-template-columns:repeat(5,minmax(0,1fr))!important;max-width:none}}
+@media (min-width:1101px) and (max-width:1280px){.sp #pricing .plan{padding:28px 18px}.sp .price .amt{font-size:40px}}
+@media (min-width:641px) and (max-width:1100px){.sp .plan-custom{grid-column:1/-1}}
+.sp .plan-custom{background:#000;color:#f5f5f7;border:2px solid #000}
+.sp .plan-custom:hover{border-color:#2997ff}
+.sp .plan-custom .plan-sub,.sp .plan-custom .billed,.sp .plan-custom .per,.sp .plan-custom .note{color:#a1a1a6}
+.sp .plan-custom .price{flex-wrap:wrap}
+.sp .plan-custom .price .per{width:100%;order:-1;font-size:14px;margin-bottom:-2px}
+.sp .plan-custom .save{color:#2997ff;background:rgba(41,151,255,.16)}
+.sp .plan-custom ul{border-top-color:#333336}
+.sp .plan-custom li::before{background-color:rgba(41,151,255,.2)}
+.sp .tag-custom{background:linear-gradient(90deg,#0071e3,#2997ff)}
+.sp .choose-custom{display:block;text-align:center;background:#0071e3;border-color:#0071e3;color:#fff;text-decoration:none}
+.sp .choose-custom:hover{background:#0076df}
+/* Custom plan discount */
+.sp .cp-deal{font-size:13px;color:#6e6e73;margin-top:10px;padding:8px 12px;border-radius:10px;background:#e8e8ed}
+.sp .cp-deal.on{color:#1d8a3a;background:rgba(29,138,58,.12);font-weight:600}
+.sp .cp-subtotal{border-top:1px solid #d2d2d7;padding-top:8px;margin-top:4px}
+.sp .cp-disc dt,.sp .cp-disc dd{color:#1d8a3a}
+.sp .cp-deal:empty{display:none}
+.sp .plan-custom .price{margin-bottom:6px}
+
 </style>
 </head>
 <body class="page-plans">
@@ -791,7 +890,7 @@ html{scroll-padding-top:100px}
 
 <main id="top">
 
-<nav class="lnav" aria-label="Website plans sections"><div class="lnav-in"><a class="lnav-title" href="plans.html">Website plans</a><ul><li><a href="#ownership">Ownership</a></li><li><a href="#included">Included</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#process">Process</a></li><li><a href="#faq">Questions</a></li></ul><a class="lnav-cta" href="#pricing">Choose a plan</a></div></nav>
+<nav class="lnav" aria-label="Website plans sections"><div class="lnav-in"><a class="lnav-title" href="plans.html">Website plans</a><ul><li><a href="#ownership">Ownership</a></li><li><a href="#included">Included</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#custom">Custom plan</a></li><li><a href="#process">Process</a></li><li><a href="#faq">Questions</a></li></ul><a class="lnav-cta" href="#pricing">Choose a plan</a></div></nav>
 
 <div class="sp">
 <section id="plans" class="sp-hero">
@@ -942,7 +1041,202 @@ html{scroll-padding-top:100px}
           <p class="note">Available after your first quarter on any plan.</p>
           <button type="button" class="choose no-print" id="choose-monthly" data-choose="monthly" aria-pressed="false"><span class="choose-add">Add Monthly to cart</span><span class="choose-in">In your cart · Remove</span></button>
         </div>
+
+        <div class="plan plan-custom" data-cp-jump role="link" tabindex="0" aria-label="Custom plan: build your own, from $2,500 XCD">
+          <span class="tag tag-custom">Your budget</span>
+          <h3>Custom</h3>
+          <p class="plan-sub">Built around your budget and the features you need.</p>
+          <div class="price"><span class="per">From</span><span class="amt num">$2,500</span></div>
+          <ul>
+            <li>Everything you need for a custom site</li>
+            <li>Online store, booking and payments</li>
+            <li>Technical customisations and integrations</li>
+            <li>39 features to choose from</li>
+            <li>See your price update as you build</li>
+            <li>You own all files and the domain</li>
+          </ul>
+          <p class="note">Pick only what your business needs and see the total as you go.</p>
+          <a class="choose no-print choose-custom" href="#custom" data-cp-jump>Build your plan</a>
+        </div>
       </div>
+
+      <div class="cp" id="custom">
+  <div class="cp-card">
+    <div class="cp-intro">
+      <p class="cp-eyebrow">Custom plan</p>
+      <h3>Built around your budget.</h3>
+      <p class="cp-lede">Start from <b class="num">$2,500 XCD</b> and add only what your business needs. The price updates as you go.</p>
+    </div>
+    <button type="button" class="btn btn-primary cp-open" id="cpOpen" aria-expanded="false" aria-controls="cpBuilder">Build your plan</button>
+  </div>
+
+  <div class="cp-builder" id="cpBuilder" hidden>
+    <div class="cp-options" id="cpOptions" aria-label="Custom plan features"></div>
+
+    <aside class="cp-sum" id="cpSum" aria-live="polite">
+      <p class="cp-sum-label">Your custom plan</p>
+      <p class="cp-total num"><span id="cpTotal">$2,500</span> <small>XCD</small></p>
+      <div class="cp-meter" aria-hidden="true"><i id="cpMeter"></i></div>
+      <p class="cp-range num"><span>$2,500</span><span id="cpCount">Base plan only</span><span>$10,000</span></p>
+      <p class="cp-deal" id="cpDeal"></p>
+      <dl class="cp-lines" id="cpLines"></dl>
+      <div class="cp-send">
+        <a class="btn btn-wa" id="cpWa" href="https://wa.me/14734198308" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a class="btn btn-mail" id="cpMail" href="mailto:ghosten@savvytechllc.net">Send by email</a>
+      </div>
+      <p class="cp-contact">WhatsApp +1 (473) 419-8308 · ghosten@savvytechllc.net</p>
+      <button type="button" class="cp-reset" id="cpReset">Start over</button>
+      <p class="cp-fine">Estimate in Eastern Caribbean Dollars. Savvy Tech will confirm your final quote and payment terms before any work starts.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  var BASE=2500, MAX=10000, DISC_OVER=5000, DISC_RATE=0.05, WA="14734198308", EMAIL="ghosten@savvytechllc.net";
+  var BASE_ITEMS=["Up to 5 pages","Custom design for phones and desktops","SSL security and spam protection","SEO setup and Google Search Console","Google Business Profile link","Contact form and WhatsApp button"];
+  var GROUPS=[
+    {name:"Pages and content", items:[
+      {id:"pages", name:"Extra pages", desc:"Each page beyond the first 5.", price:50, max:10, unit:"page"},
+      {id:"copy", name:"Copywriting", desc:"We write the words on every page for you.", price:250},
+      {id:"photos", name:"Photo editing and stock images", desc:"Your photos cleaned up, plus licensed stock where needed.", price:150},
+      {id:"blog", name:"Blog or news section", desc:"Post updates, articles and announcements yourself.", price:250},
+      {id:"lang", name:"Second language", desc:"Your site in English plus one more language.", price:250},
+      {id:"migrate", name:"Content migration", desc:"We move pages, posts and images over from your old website.", price:150}
+    ]},
+    {name:"Selling and booking", items:[
+      {id:"store", name:"Online store", desc:"Sell up to 50 products with a cart and checkout.", price:700},
+      {id:"booking", name:"Online booking", desc:"Customers book appointments, tours or rentals.", price:400},
+      {id:"accounts", name:"Customer accounts", desc:"Members log in to see orders, bookings or private content.", price:350},
+      {id:"payments", name:"Online payments", desc:"Take card or PayPal payments for orders and bookings.", price:250},
+      {id:"menu", name:"Menu or price list", desc:"An easy-to-update menu, rate card or price list.", price:150}
+    ]},
+    {name:"Technical customisations", items:[
+      {id:"database", name:"Custom database and admin panel", desc:"Store and manage your own records, listings or inventory in a private dashboard.", price:350},
+      {id:"api", name:"Third-party integrations", desc:"Connect your site to tools you already use, such as accounting, CRM or booking systems, through their APIs.", price:300},
+      {id:"pwa", name:"Installable web app", desc:"Customers add your site to their phone's home screen and key pages still open offline.", price:150},
+      {id:"calc", name:"Custom calculator or quote tool", desc:"Visitors get an instant price or estimate based on their choices.", price:150},
+      {id:"security", name:"Advanced security", desc:"Firewall, malware scanning and two-step login for your admin area.", price:200},
+      {id:"speed", name:"Speed optimisation", desc:"Image compression, caching and a content delivery network for fast loading.", price:150},
+      {id:"access", name:"Accessibility compliance", desc:"Built to WCAG guidelines so people using screen readers and keyboards can use your site.", price:150},
+      {id:"backups", name:"Daily off-site backups", desc:"A copy of your site saved every day, stored away from your host.", price:100},
+      {id:"staging", name:"Staging site", desc:"A private copy of your site to test changes before they go live.", price:100},
+      {id:"schema", name:"Structured data", desc:"Schema markup so Google can show rich results like ratings, prices and opening hours.", price:100},
+      {id:"maps", name:"Interactive map or location finder", desc:"Show one or many locations with directions.", price:100},
+      {id:"monitor", name:"Uptime monitoring and alerts", desc:"We're alerted the moment your site goes down.", price:50},
+      {id:"privacy", name:"Cookie consent and privacy policy", desc:"A consent banner and privacy page set up for your site.", price:50}
+    ]},
+    {name:"Design and brand", items:[
+      {id:"logo", name:"Logo design", desc:"A new logo, with files for print and web.", price:250},
+      {id:"brandkit", name:"Brand kit", desc:"Colours, fonts and social media templates.", price:150},
+      {id:"motion", name:"Custom animations", desc:"Smooth motion and effects as visitors scroll.", price:150},
+      {id:"gallery", name:"Photo gallery or portfolio", desc:"Show off your work, rooms, products or events.", price:150}
+    ]},
+    {name:"Growth and marketing", items:[
+      {id:"seo", name:"Advanced SEO", desc:"Keyword research and three months of ranking reports.", price:250},
+      {id:"ads", name:"Google Ads setup", desc:"Your first ad campaign set up and targeted for you.", price:150},
+      {id:"analytics", name:"Analytics and monthly report", desc:"See who visits and what they do, every month.", price:150},
+      {id:"news", name:"Newsletter signup", desc:"Collect emails and send updates to customers.", price:150},
+      {id:"email", name:"Business email", desc:"Up to 5 addresses at your own domain.", price:150},
+      {id:"social", name:"Social media feed", desc:"Your Instagram or Facebook posts shown on your site.", price:100}
+    ]},
+    {name:"Support and extras", items:[
+      {id:"priority", name:"Priority support", desc:"Same-day turnaround on your change requests.", price:150},
+      {id:"forms", name:"Custom forms", desc:"Quote requests, applications or registrations sent to your inbox.", price:100},
+      {id:"training", name:"Training session", desc:"One session showing your team how to update the site.", price:100},
+      {id:"chat", name:"Live chat", desc:"Chat with visitors straight from your website.", price:100},
+      {id:"reviews", name:"Reviews section", desc:"Show customer reviews and ratings.", price:50}
+    ]}
+  ];
+  var ALL={}; GROUPS.forEach(function(g){g.items.forEach(function(it){ALL[it.id]=it;});});
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem("st-custom")||"{}")||{}; }catch(e){ state={}; }
+
+  var $=function(id){return document.getElementById(id)};
+  var money=function(n){return "$"+n.toLocaleString("en-US")};
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+  var opts=$("cpOptions"); if(!opts) return;
+
+  opts.innerHTML=GROUPS.map(function(g){
+    return '<fieldset class="cp-group"><legend>'+esc(g.name)+'</legend>'+g.items.map(function(it){
+      var ctl = it.max
+        ? '<div class="cp-step" role="group" aria-label="'+esc(it.name)+'"><button type="button" data-dec="'+it.id+'" aria-label="Remove one '+esc(it.unit)+'">−</button><span class="num" id="cpq-'+it.id+'">0</span><button type="button" data-inc="'+it.id+'" aria-label="Add one '+esc(it.unit)+'">+</button></div>'
+        : '<span class="cp-switch" aria-hidden="true"><i></i></span>';
+      var price = it.max ? '+'+money(it.price)+' each' : '+'+money(it.price);
+      var tag = it.max ? 'div' : 'button type="button" role="switch" aria-checked="false"';
+      var close = it.max ? 'div' : 'button';
+      return '<'+tag+' class="cp-item" data-item="'+it.id+'"><span class="cp-txt"><span class="cp-name">'+esc(it.name)+'</span><span class="cp-desc">'+esc(it.desc)+'</span></span><span class="cp-price num">'+price+'</span>'+ctl+'</'+close+'>';
+    }).join('')+'</fieldset>';
+  }).join('') + '<div class="cp-mini"><span>Your total</span><b class="num" id="cpMini">$1,500 XCD</b><a href="#cpSum">Review ›</a></div>';
+
+  function qty(id){ var v=state[id]|0; var it=ALL[id]; return it.max?Math.max(0,Math.min(it.max,v)):(v?1:0); }
+  function subtotal(){ var t=BASE; for(var id in ALL) t+=qty(id)*ALL[id].price; return Math.min(t,MAX); }
+  function discount(){ var st=subtotal(); return st>DISC_OVER ? Math.round(st*DISC_RATE) : 0; }
+  function total(){ return subtotal()-discount(); }
+  function chosen(){ var out=[]; GROUPS.forEach(function(g){g.items.forEach(function(it){var q=qty(it.id); if(q) out.push({it:it,q:q});});}); return out; }
+
+  function message(){
+    var c=chosen(), t="Hi Savvy Tech, I'd like a quote for a custom website plan.\n\nBase plan: "+money(BASE)+" XCD";
+    c.forEach(function(x){ t+="\n+ "+x.it.name+(x.it.max?" ("+x.q+" "+x.it.unit+(x.q>1?"s":"")+")":"")+": "+money(x.q*x.it.price); });
+    if(discount()) t+="\n\nSubtotal: "+money(subtotal())+" XCD\n5% discount (plans over "+money(DISC_OVER)+"): -"+money(discount());
+    t+="\n\nEstimated total: "+money(total())+" XCD\n\nPlease get in touch to confirm.";
+    return t;
+  }
+
+  var shown=null;
+  function render(){
+    var t=total(), c=chosen();
+    document.querySelectorAll(".cp-item").forEach(function(el){
+      var id=el.getAttribute("data-item"), q=qty(id), on=q>0;
+      el.classList.toggle("on",on);
+      if(!ALL[id].max) el.setAttribute("aria-checked",on?"true":"false");
+      else { $("cpq-"+id).textContent=q; el.querySelector("[data-dec]").disabled=q===0; el.querySelector("[data-inc]").disabled=q>=ALL[id].max; }
+    });
+    // count up to the new total
+    var el=$("cpTotal"), from=shown===null?t:shown, start=null;
+    if(shown!==null && from!==t && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      (function step(ts){ if(!start) start=ts; var p=Math.min(1,(ts-start)/350), v=Math.round(from+(t-from)*(1-Math.pow(1-p,3))); el.textContent=money(v); if(p<1) requestAnimationFrame(step); })(performance.now());
+    } else el.textContent=money(t);
+    shown=t;
+    $("cpMini").textContent=money(t)+" XCD";
+    var st=subtotal(), d=discount();
+    $("cpMeter").style.width=((st-BASE)/(MAX-BASE)*100)+"%";
+    var deal=$("cpDeal");
+    if(d){ deal.className="cp-deal on"; deal.textContent="5% discount applied. You save "+money(d)+"."; }
+    else { deal.className="cp-deal"; deal.textContent=""; }
+    var n=c.length;
+    $("cpCount").textContent= n ? n+" feature"+(n>1?"s":"")+" added" : "Base plan only";
+    $("cpLines").innerHTML='<div class="cp-base"><dt>Base plan<span>'+BASE_ITEMS.map(esc).join(" · ")+'</span></dt><dd class="num">'+money(BASE)+'</dd></div>'+
+      c.map(function(x){ return '<div><dt>'+esc(x.it.name)+(x.it.max?' <span class="num">× '+x.q+'</span>':'')+'</dt><dd class="num">+'+money(x.q*x.it.price)+'</dd></div>'; }).join('')+
+      (d ? '<div class="cp-subtotal"><dt>Subtotal</dt><dd class="num">'+money(st)+'</dd></div><div class="cp-disc"><dt>5% discount<span>Plans over '+money(DISC_OVER)+'</span></dt><dd class="num">−'+money(d)+'</dd></div>' : '');
+    var msg=message();
+    $("cpWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+    $("cpMail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Custom website plan quote: "+money(t)+" XCD")+"&body="+encodeURIComponent(msg);
+    try{ localStorage.setItem("st-custom",JSON.stringify(state)); }catch(e){}
+  }
+
+  opts.addEventListener("click",function(e){
+    var inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
+    if(inc){ var id=inc.getAttribute("data-inc"); state[id]=Math.min(ALL[id].max,qty(id)+1); render(); return; }
+    if(dec){ var id2=dec.getAttribute("data-dec"); state[id2]=Math.max(0,qty(id2)-1); render(); return; }
+    var item=e.target.closest("button.cp-item"); if(!item) return;
+    var k=item.getAttribute("data-item"); state[k]=qty(k)?0:1; render();
+  });
+  $("cpReset").addEventListener("click",function(){ state={}; render(); });
+  var open=$("cpOpen"), builder=$("cpBuilder");
+  function setOpen(o){ builder.hidden=!o; open.setAttribute("aria-expanded",o?"true":"false"); open.textContent=o?"Hide the builder":"Build your plan"; }
+  open.addEventListener("click",function(){ var o=builder.hidden; setOpen(o); if(o) builder.scrollIntoView({behavior:"smooth",block:"start"}); });
+  if(location.hash==="#custom") setOpen(true);
+  document.querySelectorAll("[data-cp-jump]").forEach(function(el){
+    el.addEventListener("click",function(e){
+      e.preventDefault(); e.stopPropagation(); setOpen(true);
+      var c=document.getElementById("custom"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  render();
+})();
+</script>
+
 
       <div class="rule">
         <span class="ico">i</span>
