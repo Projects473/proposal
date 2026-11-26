@@ -1,0 +1,333 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Savvy Tech | Tide template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single dark, deep-water page. Full-bleed hero over slowly moving contour lines, then wide horizontal bands; one gold accent marks every action. Deliberately dark in both themes. */
+:root{
+  --deep:#062631; --band:#0A3341; --surface:#0F3F4F; --line:#1E5566;
+  --text:#EAF4F2; --soft:#A7C4C2; --gold:#F2C14E; --sea:#5FD0C2; --bad:#FF9A8A;
+  --on-gold:#062631;
+  --f-display:"Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Figtree", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--deep);color:var(--text);font-family:var(--f-body);font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1220px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.soft{color:var(--soft)}
+.demo{font-size:.8rem;text-align:center;padding:7px 16px;background:var(--band);color:var(--soft)}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--deep) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;margin-right:auto;font-family:var(--f-display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
+.logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--gold) 0 28%,transparent 29%),conic-gradient(from 0deg,var(--sea),var(--sea) 25%,transparent 25% 50%,var(--sea) 50% 75%,transparent 75%);display:block}
+.logo small{font-family:var(--f-body);font-weight:500;font-size:.78rem;color:var(--soft)}
+nav.links{display:flex;gap:22px}
+nav.links a{color:var(--text);text-decoration:none;font-weight:500;font-size:.95rem;opacity:.85}
+nav.links a:hover{opacity:1;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 1rem/1 var(--f-body);padding:15px 22px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold);color:var(--on-gold);text-decoration:none;cursor:pointer}
+.btn:hover{background:#FFD36E;border-color:#FFD36E}
+.btn.out{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.out:hover{border-color:var(--text)}
+.btn.sm{padding:11px 16px;font-size:.92rem}
+@media (max-width:880px){nav.links{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.8}
+.hero .wrap{position:relative;padding-block:clamp(72px,12vw,150px) clamp(56px,8vw,96px)}
+.hero h1{font-size:clamp(2.8rem,8.4vw,7rem);font-weight:800;letter-spacing:-.035em;max-width:12ch}
+.hero .lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--soft);max-width:52ch;margin-top:26px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero .alert{display:inline-flex;gap:10px;align-items:center;margin-top:40px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--deep) 70%,transparent);font-size:.93rem;color:var(--text);text-decoration:none}
+.hero .alert b{color:var(--gold)}
+.hero .alert:hover{border-color:var(--gold)}
+
+section{padding-block:clamp(64px,9vw,112px);scroll-margin-top:72px}
+section.alt{background:var(--band)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-.03em;max-width:16ch}
+.head p{max-width:46ch;color:var(--soft)}
+
+/* services rows */
+.rows{border-top:1px solid var(--line)}
+.rowlink{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.rowlink h3{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;letter-spacing:-.02em;transition:color .2s}
+.rowlink p{color:var(--soft);font-size:.98rem}
+.rowlink .go{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:all .2s}
+.rowlink .go svg{width:18px;height:18px}
+.rowlink:hover h3{color:var(--gold)}
+.rowlink:hover .go{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+@media (max-width:760px){.rowlink{grid-template-columns:minmax(0,1fr) auto}.rowlink p{grid-column:1/-1;grid-row:2}}
+
+/* incident checklist */
+.incident{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.clock{margin-top:30px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.clock .t{font-family:var(--f-display);font-weight:800;font-size:clamp(3rem,7vw,4.6rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.clock .t.late{color:var(--bad)}
+.clock .bar2{height:6px;border-radius:6px;background:var(--line);margin:18px 0 14px;overflow:hidden}
+.clock .bar2 i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.clock .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:st}
+.steps li{counter-increment:st}
+.steps label{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--deep);transition:border-color .2s,background .2s}
+.steps label:hover{border-color:var(--soft)}
+.steps input{position:absolute;opacity:0;pointer-events:none}
+.steps .n{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:600}
+.steps .n::before{content:counter(st)}
+.steps b{display:block;font-weight:600}
+.steps span.d{color:var(--soft);font-size:.93rem}
+.steps input:checked + label{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 10%,var(--deep))}
+.steps input:checked + label .n{background:var(--sea);border-color:var(--sea);color:var(--deep)}
+.steps input:checked + label .n::before{content:"\2713"}
+.steps input:focus-visible + label{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:880px){.incident{grid-template-columns:1fr}}
+
+/* hub */
+.feature{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:28px;border-radius:20px;background:linear-gradient(120deg,var(--surface),var(--band));border:1px solid var(--line);margin-bottom:28px}
+.date{width:88px;text-align:center;border-radius:14px;background:var(--gold);color:var(--on-gold);padding:12px 0;font-family:var(--f-display)}
+.date b{display:block;font-size:2.2rem;font-weight:800;line-height:1}
+.date span{font-size:.85rem;font-weight:600}
+.feature h3{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:600}
+.feature p{color:var(--soft);margin-top:6px}
+@media (max-width:760px){.feature{grid-template-columns:auto minmax(0,1fr)}.feature .btn{grid-column:1/-1;justify-self:start}}
+.scroller{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.res{scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--deep);min-height:230px}
+.res .tag{align-self:flex-start;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--sea)}
+.res .tag.w{color:var(--gold)}
+.res h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
+.res p{color:var(--soft);font-size:.92rem}
+.res button{margin-top:auto;align-self:flex-start;font:600 .92rem var(--f-body);color:var(--gold);background:none;border:none;padding:0;cursor:pointer}
+.hint{font-size:.85rem;color:var(--soft);margin-top:6px}
+
+/* insights */
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.ins article{border-top:2px solid var(--gold);padding-top:18px}
+.ins time{font-size:.85rem;color:var(--soft)}
+.ins h3{font-size:1.45rem;font-weight:600;letter-spacing:-.015em;margin-top:8px}
+.ins p{color:var(--soft);margin-top:8px;font-size:.95rem}
+@media (max-width:860px){.ins{grid-template-columns:1fr}}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+.cal{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--deep)}
+.cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal .top b{font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.cal .top button{background:none;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+.cal .top button:disabled{opacity:.3;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid7 .dn{font-size:.75rem;color:var(--soft);padding:4px 0}
+.grid7 button{aspect-ratio:1;max-width:100%;border:none;border-radius:10px;background:transparent;color:var(--text);font:500 .95rem var(--f-body);cursor:pointer;font-variant-numeric:tabular-nums}
+.grid7 button:hover:not(:disabled){background:var(--surface)}
+.grid7 button:disabled{color:var(--line);cursor:default}
+.grid7 button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);font-weight:700}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.times button{font:500 .92rem var(--f-body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.times button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--deep)}
+.panel{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--surface)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:.88rem;font-weight:600}
+input,select,textarea{font:inherit;color:var(--text);background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.err{color:var(--bad);font-size:.88rem;margin-bottom:10px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--soft);margin-bottom:16px}
+.consent input{width:auto;margin-top:5px}
+.ok{border-radius:14px;padding:20px;background:color-mix(in srgb,var(--sea) 14%,var(--surface));border:1px solid var(--sea)}
+.ok h3{font-size:1.5rem;font-weight:600;margin-bottom:6px}
+.sumline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.sumline span{color:var(--soft)}
+
+/* cta + footer */
+.bigcta{text-align:left}
+.bigcta h2{font-size:clamp(2.4rem,7vw,5.6rem);font-weight:800;letter-spacing:-.035em;max-width:14ch}
+.bigcta .row{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:32px}
+.copy{display:inline-flex;gap:8px;align-items:center}
+.copy code{font-family:var(--f-body);user-select:all}
+.copy button{font:500 .8rem var(--f-body);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--soft);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer button{background:none;border:none;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.cookie{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;max-width:400px;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;z-index:40;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.cookie p{font-size:.9rem;color:var(--soft);margin:6px 0 14px}
+.cookie .r{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));background:var(--text);color:var(--deep);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:500;z-index:50}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="demo">Website template by Savvy Tech. Sample content. Forms and bookings do not send anything.</div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i aria-hidden="true"></i><span>Savvy Tech <small>Consultancy Inc.</small></span></a>
+    <nav class="links" aria-label="Main"><a href="#services">Practice areas</a><a href="#prepare">Prepare</a><a href="#hub">Knowledge Hub</a><a href="#insights">Insights</a><a href="#contact">Contact</a></nav>
+    <a class="btn sm" href="#book">Book a consultation</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="tide" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Legal advice, made clear.</h1>
+      <p class="lede">Savvy Tech is a legal consultancy in St. George's, Grenada. We help businesses, families and individuals with company matters, property, employment, estates and disputes, and we agree fees before work begins.</p>
+      <div class="actions"><a class="btn" href="#book">Book a consultation</a><a class="btn out" href="#services">Explore practice areas</a></div>
+      <a class="alert" href="#prepare"><b>First consultation?</b> Use the preparation checklist</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head"><h2>Where we help</h2><p>Advice for businesses, families and individuals. Choose an area to start an enquiry.</p></div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section id="prepare" class="alt">
+    <div class="wrap incident">
+      <div>
+        <div class="head" style="margin-bottom:0"><h2>Get the most from your first consultation</h2></div>
+        <p class="soft" style="margin-top:18px;max-width:46ch">A little preparation means we can give you clearer advice in less time. Tick off each step as you go.</p>
+        <div class="clock" aria-live="polite">
+          <div class="t" id="clk">0 / 6</div>
+          <div class="bar2" aria-hidden="true"><i id="clkBar"></i></div>
+          <div class="row"><span class="soft" id="clkTxt">Start with the first step</span><div style="display:flex;gap:8px"><a class="btn sm" href="#book" id="clkGo">Book a consultation</a><button class="btn sm out" type="button" id="clkReset">Reset</button></div></div>
+        </div>
+        <p class="hint" style="margin-top:14px">Questions before you book? Call Savvy Tech on <span class="copy"><code>+1 (473) 000-0000</code><button type="button" data-copy="+1 (473) 000-0000">Copy</button></span></p>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section id="hub">
+    <div class="wrap">
+      <div class="head"><h2>Knowledge Hub</h2><p>Free guides, checklists and webinars on Grenadian law, including a dedicated Privacy and Data Protection collection.</p></div>
+      <div class="feature">
+        <div class="date" id="webDate"><b>--</b><span>---</span></div>
+        <div><span class="soft" style="font-size:.88rem">Upcoming webinar, sample</span><h3>Buying property in Grenada: what every buyer should know</h3><p>45 minutes on Microsoft Teams, with time for questions.</p></div>
+        <button class="btn sm" type="button" data-toast="Demo: registration opens a Microsoft Form in the live site">Register free</button>
+      </div>
+      <div class="scroller" id="scroller" tabindex="0" aria-label="Resources"></div>
+      <p class="hint">Scroll sideways for more resources.</p>
+    </div>
+  </section>
+
+  <section id="insights" class="alt">
+    <div class="wrap">
+      <div class="head"><h2>Insights</h2><p>Commentary from the Savvy Tech team. Sample articles.</p></div>
+      <div class="ins" id="ins"></div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="head"><h2>Book a consultation</h2><p>Pick a day and time. In the live site this is Savvy Tech's own Microsoft Bookings calendar.</p></div>
+      <div class="book">
+        <div class="cal">
+          <div class="top"><button type="button" id="prev" aria-label="Previous month">&#8249;</button><b id="mon"></b><button type="button" id="next" aria-label="Next month">&#8250;</button></div>
+          <div class="grid7" id="days"></div>
+          <div class="times" id="times" aria-label="Available times (AST)"></div>
+          <p class="hint" id="timeHint">Choose a weekday to see available times (AST).</p>
+        </div>
+        <div class="panel">
+          <form id="bf" novalidate>
+            <div class="field"><label for="bsv">Consultation</label><select id="bsv"><option value="">Choose a consultation</option><option>Introductory call, 20 min, free</option><option>Business and commercial, 45 min</option><option>Property, 45 min</option><option>Employment, 45 min</option><option>Wills, estates and family, 45 min</option><option>Disputes, 45 min</option></select></div>
+            <div class="sumline"><span>Date</span><b id="sd">Not chosen</b></div>
+            <div class="sumline" style="margin-bottom:16px"><span>Time</span><b id="st">Not chosen</b></div>
+            <div class="two"><div class="field"><label for="bnm">Full name</label><input id="bnm" autocomplete="name"></div><div class="field"><label for="bem">Email</label><input id="bem" type="email" autocomplete="email"></div></div>
+            <p class="err" id="berr" hidden></p>
+            <button class="btn" type="submit">Confirm booking</button>
+          </form>
+          <div class="ok" id="bok" hidden><h3>You're booked</h3><p id="bokTxt"></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap book">
+      <div class="bigcta">
+        <h2>Tell us what you need.</h2>
+        <div class="row">
+          <div><span class="soft" style="font-size:.85rem;display:block">Email</span><span class="copy"><code>ghosten@savvytechllc.net</code><button type="button" data-copy="ghosten@savvytechllc.net">Copy</button></span></div>
+          <div><span class="soft" style="font-size:.85rem;display:block">Office</span>[Street address], St. George's</div>
+        </div>
+      </div>
+      <div class="panel">
+        <form id="ef" novalidate>
+          <div class="two"><div class="field"><label for="en">Full name</label><input id="en" autocomplete="name"></div><div class="field"><label for="ee">Email</label><input id="ee" type="email" autocomplete="email"></div></div>
+          <div class="field"><label for="et">Practice area</label><select id="et"><option value="">Choose a practice area</option></select></div>
+          <div class="field"><label for="em2">Message</label><textarea id="em2" rows="4" placeholder="A short summary of your matter. Please do not send confidential documents here."></textarea></div>
+          <label class="consent"><input type="checkbox" id="ec"> I agree that Savvy Tech may use these details to reply to my enquiry.</label>
+          <p class="err" id="eerr" hidden></p>
+          <button class="btn" type="submit">Send enquiry</button>
+        </form>
+        <div class="ok" id="eok" hidden><h3>Enquiry sent</h3><p>We'll reply within one business day. In the live site, this lands in Savvy Tech's Microsoft 365 enquiries mailbox and client register.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Savvy Tech Consultancy Inc. St. George's, Grenada.</span><span><button type="button" data-toast="Demo: links to the Privacy Notice page">Privacy Notice</button> · <button type="button" id="ckOpen">Cookie settings</button></span></div></footer>
+
+<div class="cookie" id="cookie" hidden role="dialog" aria-labelledby="ckh"><h3 id="ckh" style="font-size:1.2rem">Cookies</h3><p>Essential cookies keep this site working. Analytics cookies are used only if you agree.</p><div class="r"><button class="btn sm" data-ck="all" type="button">Accept analytics</button><button class="btn sm out" data-ck="ess" type="button">Essential only</button></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const arrow='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+const SVC=[["Business and commercial","Company formation, shareholder agreements, contracts and governance."],["Property and conveyancing","Purchases, sales, title searches, leases and landholding licences."],["Employment","Contracts, policies, disciplinary matters and terminations."],["Wills, estates and probate","Wills, estate planning, probate and administration."],["Family law","Separation, divorce, custody and maintenance."],["Dispute resolution","Negotiation, mediation and litigation support."],["Regulatory and compliance","Licensing, filings, and privacy and data protection."],["Intellectual property","Trademarks, copyright and brand protection."]];
+$('#rows').innerHTML=SVC.map(s=>`<a class="rowlink" href="#contact" data-topic="${s[0]}"><h3>${s[0]}</h3><p>${s[1]}</p><span class="go" aria-hidden="true">${arrow}</span></a>`).join('');
+SVC.forEach(s=>$('#et').insertAdjacentHTML('beforeend',`<option>${s[0]}</option>`));$('#et').insertAdjacentHTML('beforeend','<option>Something else</option>');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-topic]');if(t)$('#et').value=t.dataset.topic;const x=e.target.closest('[data-toast]');if(x)toast(x.dataset.toast);const c=e.target.closest('[data-copy]');if(c)navigator.clipboard?.writeText(c.dataset.copy).then(()=>toast('Copied'),()=>toast('Select the text to copy it'))});
+
+(function(){const c=$('#tide'),g=c.getContext('2d');const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let w,h,t=0;
+function size(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;w=r.width;h=r.height;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0)}
+function draw(){g.clearRect(0,0,w,h);const cx=w*.78,cy=h*.42;for(let i=0;i<22;i++){const base=40+i*26;g.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=.05){const n=Math.sin(a*3+t*.6+i*.4)*8+Math.sin(a*5-t*.4+i)*5+Math.cos(a*2+i*.3)*14;const rx=(base+n)*1.35,ry=(base+n)*.9;const x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;a?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.strokeStyle=i===5?'rgba(242,193,78,.75)':`rgba(95,208,194,${.32-i*.011})`;g.lineWidth=i===5?1.6:1;g.stroke()}}
+function loop(){t+=.008;draw();if(!still)requestAnimationFrame(loop)}
+size();addEventListener('resize',()=>{size();draw()});still?draw():loop()})();
+
+const STEPS=[["Write a short timeline","Note the key dates and events in your matter, in order."],["Gather your documents","Contracts, letters, title documents, court papers or anything else involved."],["List the people involved","Names and roles of the other parties, and anyone who may be a witness."],["Note your goals","What outcome would you like, and what matters most to you?"],["Prepare your questions","Write down what you want to understand by the end of the meeting."],["Bring identification","A valid ID, and company documents if you are acting for a business."]];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><input type="checkbox" id="s${i}"><label for="s${i}"><span class="n" aria-hidden="true"></span><span><b>${s[0]}</b><span class="d">${s[1]}</span></span></label></li>`).join('');
+function count(){const n=document.querySelectorAll('#steps input:checked').length;$('#clk').textContent=`${n} / 6`;$('#clkBar').style.width=(n/6*100)+'%';$('#clkTxt').textContent=n===6?'Ready for your consultation':n===0?'Start with the first step':`${6-n} step${6-n===1?'':'s'} to go`}
+$('#steps').addEventListener('change',count);
+$('#clkReset').addEventListener('click',()=>{document.querySelectorAll('#steps input').forEach(i=>i.checked=false);count()});count();
+
+const HUB=[["Guide","Choosing a business structure in Grenada","Sole trader, partnership or company, and what each means for you."],["Checklist","Checklist for buying land or a home","The checks to make before you sign."],["Guide","Writing a will: a plain-language guide","What a will should cover and how to keep it safe."],["Webinar","Employment contracts that protect both sides","Recorded session on the clauses employers should get right."],["Article","What happens when someone dies without a will","How an estate is administered and who may inherit."],["Guide","A plain-language guide to the Data Protection Act, 2023","Part of the Privacy and Data Protection collection."],["Webinar","Getting ready for the Information Commission","Recorded privacy session for organisations."]];
+$('#scroller').innerHTML=HUB.map(h=>{const a=h[0]==="Webinar"?"Watch":h[0]==="Article"?"Read":"Download";return `<article class="res"><span class="tag ${h[0]==="Webinar"?"w":""}">${h[0]}</span><h3>${h[1]}</h3><p>${h[2]}</p><button type="button" data-toast="Demo: ${a} opens the resource in the live site">${a}</button></article>`}).join('');
+(function(){const d=new Date();d.setDate(d.getDate()+21);while(d.getDay()!==3)d.setDate(d.getDate()+1);$('#webDate').innerHTML=`<b>${d.getDate()}</b><span>${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}</span>`})();
+
+const INS=[["15 Sep 2026","Choosing the right structure for your business","Sole trader, partnership or company: what each means for liability and growth."],["28 Aug 2026","Five checks before you buy land in Grenada","A clear title and the right approvals prevent expensive surprises."],["4 Aug 2026","Why every adult with property should have a will","A will gives your family certainty and simplifies your estate."]];
+$('#ins').innerHTML=INS.map(p=>`<article><time>${p[0]}</time><h3>${p[1]}</h3><p>${p[2]}</p><a href="#insights" data-toast="Demo: opens the full article" style="display:inline-block;margin-top:10px;font-weight:600">Read article</a></article>`).join('');
+
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const today=new Date();today.setHours(0,0,0,0);let view=new Date(today.getFullYear(),today.getMonth(),1);let selD=null,selT=null;
+function renderCal(){$('#mon').textContent=`${MN[view.getMonth()]} ${view.getFullYear()}`;$('#prev').disabled=view.getFullYear()===today.getFullYear()&&view.getMonth()===today.getMonth();const max=new Date(today.getFullYear(),today.getMonth()+2,1);$('#next').disabled=view>=new Date(max.getFullYear(),max.getMonth()-1,1);
+ let html=["Su","Mo","Tu","We","Th","Fr","Sa"].map(d=>`<span class="dn">${d}</span>`).join('');const first=view.getDay(),days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();for(let i=0;i<first;i++)html+='<span></span>';
+ for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);const off=dt<=today||dt.getDay()%6===0;const on=selD&&dt.getTime()===selD.getTime();html+=`<button type="button" ${off?'disabled':''} aria-pressed="${!!on}" data-d="${d}" aria-label="${d} ${MN[view.getMonth()]}">${d}</button>`}$('#days').innerHTML=html}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;selD=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);selT=null;renderCal();renderTimes();upd()});
+$('#prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()});
+$('#next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()});
+function renderTimes(){const T=["9:00 am","10:30 am","11:30 am","1:30 pm","2:30 pm","3:30 pm"];const seed=selD.getDate();$('#times').innerHTML=T.filter((t,i)=>(i+seed)%4!==0).map(t=>`<button type="button" aria-pressed="${t===selT}">${t}</button>`).join('');$('#timeHint').textContent='Times shown in Atlantic Standard Time.'}
+$('#times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;selT=b.textContent;$('#times').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+function upd(){$('#sd').textContent=selD?`${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][selD.getDay()]} ${selD.getDate()} ${MN[selD.getMonth()]}`:'Not chosen';$('#st').textContent=selT||'Not chosen'}
+renderCal();
+const okE=v=>/^\S+@\S+\.\S+$/.test(v.trim());
+$('#bf').addEventListener('submit',e=>{e.preventDefault();let m='';if(!$('#bsv').value)m='Choose a consultation.';else if(!selD)m='Choose a day on the calendar.';else if(!selT)m='Choose a time.';else if(!$('#bnm').value.trim())m='Enter your name.';else if(!okE($('#bem').value))m='Enter an email address like name@example.com.';$('#berr').textContent=m;$('#berr').hidden=!m;if(!m){$('#bf').hidden=true;$('#bok').hidden=false;$('#bokTxt').textContent=`${$('#bsv').value} on ${$('#sd').textContent} at ${selT}. Bookings would email your confirmation and a reminder.`}});
+$('#ef').addEventListener('submit',e=>{e.preventDefault();let m='';if(!$('#en').value.trim())m='Enter your name.';else if(!okE($('#ee').value))m='Enter an email address like name@example.com.';else if(!$('#et').value)m='Choose a practice area.';else if($('#em2').value.trim().length<10)m='Add a short message of at least 10 characters.';else if(!$('#ec').checked)m='Tick the consent box so we can reply.';$('#eerr').textContent=m;$('#eerr').hidden=!m;if(!m){$('#ef').hidden=true;$('#eok').hidden=false}});
+
+const tEl=$('#toast');let tt;function toast(m){tEl.textContent=m;tEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>tEl.hidden=true,2600)}
+let ck=null;try{ck=localStorage.getItem('atlas3-ck')}catch(e){}if(!ck)$('#cookie').hidden=false;
+$('#cookie').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem('atlas3-ck',b.dataset.ck)}catch(e){}$('#cookie').hidden=true;toast(b.dataset.ck==='all'?'Analytics cookies accepted':'Essential cookies only')});
+$('#ckOpen').addEventListener('click',()=>$('#cookie').hidden=false);
+</script>
+
+</body></html>

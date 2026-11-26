@@ -1,0 +1,682 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Savvy Tech | Guide template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm reading column (max 1160px) with a two-part hero (statement left, live readiness check right); pages swap in place via the top navigation. */
+:root{
+  --paper:#F5F7F6;      /* cool sea-glass white */
+  --surface:#FFFFFF;
+  --ink:#10292E;        /* harbour ink */
+  --ink-soft:#4B6166;
+  --line:#D9E1DF;
+  --lagoon:#1C6E66;     /* primary accent */
+  --lagoon-tint:#E3EFEC;
+  --nutmeg:#B8862A;     /* used once per view, for marks */
+  --good:#2E7D4F; --warn:#A86A12; --bad:#A63A2E;
+  --on-accent:#FFFFFF;
+  --font-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --font-body:"Public Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --step--1:.875rem; --step-0:1rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:2.2rem; --step-4:clamp(2.4rem,5vw,3.6rem);
+  --radius:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0D1C1F; --surface:#13272B; --ink:#E6EEEC; --ink-soft:#9DB2B0; --line:#24403F;
+  --lagoon:#5EC2B4; --lagoon-tint:#163A38; --nutmeg:#D9AA4B; --good:#5BBF85; --warn:#E0A548; --bad:#E07A6C; --on-accent:#0D1C1F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0D1C1F; --surface:#13272B; --ink:#E6EEEC; --ink-soft:#9DB2B0; --line:#24403F;
+  --lagoon:#5EC2B4; --lagoon-tint:#163A38; --nutmeg:#D9AA4B; --good:#5BBF85; --warn:#E0A548; --bad:#E07A6C; --on-accent:#0D1C1F; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--lagoon);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:var(--step-4);letter-spacing:-.01em}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);font-weight:600}
+p{margin:0}
+:focus-visible{outline:2px solid var(--lagoon);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.lede{font-size:var(--step-1);color:var(--ink-soft);max-width:60ch}
+.muted{color:var(--ink-soft)}
+.small{font-size:var(--step--1)}
+
+/* demo strip */
+.demo-strip{background:var(--lagoon-tint);color:var(--ink);font-size:var(--step--1);text-align:center;padding:8px 16px}
+
+/* header */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand svg{flex:none}
+.brand b{font-family:var(--font-display);font-weight:600;font-size:1.3rem;letter-spacing:.01em}
+.brand span{display:block;font-size:.72rem;color:var(--ink-soft);letter-spacing:.04em;margin-top:-3px}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:var(--radius);font-weight:500;font-size:.95rem}
+nav.main a:hover{background:var(--lagoon-tint)}
+nav.main a[aria-current="page"]{color:var(--lagoon);box-shadow:inset 0 -2px 0 var(--lagoon);border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .95rem/1 var(--font-body);padding:13px 20px;border-radius:var(--radius);border:1px solid var(--lagoon);background:var(--lagoon);color:var(--on-accent);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--lagoon)}
+.btn.ghost:hover{background:var(--lagoon-tint);filter:none}
+.menu-toggle{display:none}
+@media (max-width:900px){
+  .menu-toggle{display:inline-flex;background:none;border:1px solid var(--line);color:var(--ink);padding:9px 12px;border-radius:var(--radius);font:500 .9rem var(--font-body);cursor:pointer}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px 16px}
+  nav.main.open{display:flex}
+  .bar .btn.book-top{display:none}
+}
+
+/* views */
+main{padding-block:0 64px}
+.view{display:none}
+.view.active{display:block}
+section.block{padding-block:clamp(48px,8vw,88px)}
+section.block + section.block{border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.section-head p{max-width:56ch}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:start;padding-block:clamp(40px,7vw,80px)}
+.hero > *{min-width:0}
+.hero h1{margin-bottom:20px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-facts div{font-size:var(--step--1);color:var(--ink-soft);max-width:20ch}
+.hero-facts strong{display:block;font-family:var(--font-display);font-size:1.35rem;color:var(--ink);font-weight:500}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+
+/* readiness check */
+.check{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;box-shadow:0 18px 40px -28px rgba(16,41,46,.45)}
+.check h2{font-size:var(--step-2)}
+.check .meta{display:flex;justify-content:space-between;align-items:center;margin:6px 0 18px;font-size:var(--step--1);color:var(--ink-soft)}
+.progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;background:var(--lagoon);width:0;transition:width .3s ease}
+.q{font-size:1.06rem;font-weight:500;min-height:3.2em}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.answers button{font:500 .92rem var(--font-body);padding:11px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:var(--radius);cursor:pointer}
+.answers button:hover{border-color:var(--lagoon);color:var(--lagoon)}
+.result .score{font-family:var(--font-display);font-size:3rem;line-height:1;color:var(--lagoon)}
+.result .score small{font-size:1.1rem;color:var(--ink-soft)}
+.result ul{margin:14px 0 18px;padding-left:18px;color:var(--ink-soft);font-size:.95rem}
+.result .row{display:flex;gap:10px;flex-wrap:wrap}
+.linkbtn{background:none;border:none;color:var(--lagoon);font:500 .92rem var(--font-body);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.check-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-soft)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px;background:var(--surface);min-width:0}
+.svc .ico{width:36px;height:36px;color:var(--lagoon)}
+.svc p{color:var(--ink-soft);font-size:.95rem}
+.svc a{margin-top:auto;font-weight:600;font-size:.92rem;text-decoration:none}
+.svc a:hover{text-decoration:underline}
+@media (max-width:1000px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.services{grid-template-columns:1fr}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:step;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:step;border-top:2px solid var(--ink);padding-top:16px;min-width:0}
+.steps li::before{content:counter(step);font-family:var(--font-display);font-size:2rem;color:var(--nutmeg);display:block;line-height:1;margin-bottom:10px}
+.steps p{color:var(--ink-soft);font-size:.95rem;margin-top:6px}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* hub */
+.hub-band{background:var(--ink);color:var(--paper);border-radius:12px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.hub-band > *{min-width:0}
+.hub-band h2{color:var(--paper)}
+.hub-band p{color:color-mix(in srgb,var(--paper) 78%,transparent);margin-top:14px}
+.hub-band .btn{margin-top:24px;background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.hub-list{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.hub-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--paper) 18%,transparent)}
+.hub-list .t{font-weight:500}
+.hub-list .k{font-size:.8rem;color:color-mix(in srgb,var(--paper) 65%,transparent);white-space:nowrap}
+@media (max-width:860px){.hub-band{grid-template-columns:1fr}}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.filters label{font-size:.85rem;color:var(--ink-soft)}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;width:100%}
+.filters select{width:auto}
+.filters input{width:auto;flex:1 1 220px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--lagoon-tint);color:var(--lagoon)}
+.chip.webinar{background:color-mix(in srgb,var(--nutmeg) 18%,transparent);color:var(--warn)}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.res .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.res p{color:var(--ink-soft);font-size:.93rem}
+.res .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-soft)}
+.res button{font:600 .85rem var(--font-body);color:var(--lagoon);background:none;border:none;cursor:pointer;padding:0}
+.empty{padding:40px;text-align:center;color:var(--ink-soft);border:1px dashed var(--line);border-radius:8px}
+@media (max-width:960px){.res-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.res-grid{grid-template-columns:1fr}}
+
+/* insights */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.post{display:flex;flex-direction:column;gap:10px;min-width:0}
+.post .cover{aspect-ratio:16/9;max-width:100%;border-radius:8px;background:var(--lagoon-tint);position:relative;overflow:hidden}
+.post .cover canvas{width:100%;height:100%;display:block}
+.post .when{font-size:.82rem;color:var(--ink-soft)}
+.post p{color:var(--ink-soft);font-size:.95rem}
+@media (max-width:900px){.posts{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.posts{grid-template-columns:1fr}}
+
+/* CTA band */
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--lagoon-tint);border-radius:12px;padding:clamp(24px,4vw,44px)}
+.cta h2{font-size:var(--step-2)}
+
+/* forms */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px)}
+.two > *{min-width:0}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+form .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+form label{font-weight:600;font-size:.9rem}
+form .hint{font-size:.8rem;color:var(--ink-soft)}
+form .err{font-size:.82rem;color:var(--bad)}
+form .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){form .grid2{grid-template-columns:1fr}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--ink-soft)}
+.consent input{width:auto;margin-top:4px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.success{border-left:3px solid var(--good);background:color-mix(in srgb,var(--good) 8%,var(--surface));padding:18px 20px;border-radius:6px}
+.success h3{margin-bottom:6px}
+.flow{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.flow li{display:flex;gap:10px;align-items:baseline;font-size:.92rem}
+.flow li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lagoon);flex:none;transform:translateY(-1px)}
+
+/* booking */
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.dates button,.slots button{font:500 .9rem var(--font-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius);cursor:pointer}
+.dates button{min-width:72px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.dates button b{font-family:var(--font-display);font-size:1.35rem;font-weight:500}
+.dates button small{font-size:.72rem;color:var(--ink-soft)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button{padding:10px 6px}
+.dates button[aria-pressed="true"],.slots button[aria-pressed="true"]{background:var(--lagoon);color:var(--on-accent);border-color:var(--lagoon)}
+.dates button[aria-pressed="true"] small{color:var(--on-accent)}
+.slots button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+@media (max-width:480px){.slots{grid-template-columns:repeat(3,1fr)}}
+.step-title{font-weight:600;margin:22px 0 10px;font-size:.95rem}
+.step-title:first-child{margin-top:0}
+.summary{display:grid;gap:8px;font-size:.93rem}
+.summary div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.summary span{color:var(--ink-soft)}
+
+/* about */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.member{display:flex;flex-direction:column;gap:10px;min-width:0}
+.avatar{aspect-ratio:1;max-width:100%;border-radius:8px;background:var(--lagoon-tint);display:grid;place-items:center;font-family:var(--font-display);font-size:2.2rem;color:var(--lagoon)}
+.member p{font-size:.9rem;color:var(--ink-soft)}
+@media (max-width:860px){.team{grid-template-columns:repeat(2,1fr)}}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.values div{min-width:0}
+.values p{color:var(--ink-soft);margin-top:6px}
+@media (max-width:760px){.values{grid-template-columns:1fr}}
+
+/* article / prose */
+.prose{max-width:68ch}
+.prose h2{font-size:var(--step-2);margin:36px 0 12px}
+.prose p,.prose ul{margin:0 0 14px}
+.prose ul{padding-left:20px}
+.back{display:inline-block;margin-bottom:20px;font-weight:600;text-decoration:none}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:48px 32px;background:var(--surface)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.foot-grid > *{min-width:0}
+.foot-grid h4{font-size:.85rem;margin:0 0 10px;font-weight:700}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.92rem}
+.foot-grid a{color:var(--ink-soft);text-decoration:none}
+.foot-grid a:hover{color:var(--lagoon)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-soft)}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+.copybox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copybox code{font-family:var(--font-body);user-select:all}
+.copybox button{font:500 .8rem var(--font-body);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px;padding:3px 8px;cursor:pointer}
+
+/* cookie banner */
+.cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 20px 50px -20px rgba(0,0,0,.4);z-index:40}
+.cookie p{font-size:.9rem;color:var(--ink-soft);margin:6px 0 14px}
+.cookie .row{display:flex;gap:10px;flex-wrap:wrap}
+.cookie .btn{padding:10px 16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:.9rem;z-index:50}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.choices button{text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);font:500 .93rem/1.3 var(--font-body);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.choices button:hover{border-color:var(--lagoon);color:var(--lagoon)}
+.choices svg{width:20px;height:20px;flex:none;color:var(--lagoon)}
+.result .svcname{font-family:var(--font-display);font-size:1.6rem;color:var(--lagoon);line-height:1.15}
+.result p.desc{color:var(--ink-soft);margin-top:8px;font-size:.95rem}
+.result .bring{font-weight:600;font-size:.88rem;margin-top:14px}
+@media (max-width:420px){.choices{grid-template-columns:1fr}}
+</style>
+
+<div class="demo-strip">Demo template prepared for Savvy Tech Consultancy Inc. Text, names and resources are sample content. Forms and bookings do not send anything.</div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#home" data-nav aria-label="Savvy Tech Consultancy home">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--lagoon)" stroke-width="2"/><ellipse cx="20" cy="20" rx="7.5" ry="17" fill="none" stroke="var(--lagoon)" stroke-width="1.5"/><path d="M3 20h34M6 11h28M6 29h28" stroke="var(--lagoon)" stroke-width="1.2"/><circle cx="20" cy="20" r="3" fill="var(--nutmeg)"/></svg>
+      <div><b>Savvy Tech</b><span>Consultancy Inc. · Grenada</span></div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#services" data-nav>Practice areas</a>
+      <a href="#hub" data-nav>Knowledge Hub</a>
+      <a href="#insights" data-nav>Insights</a>
+      <a href="#about" data-nav>About</a>
+      <a href="#contact" data-nav>Contact</a>
+    </nav>
+    <a class="btn book-top" href="#book" data-nav>Book a consultation</a>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="view" id="v-home">
+  <div class="wrap hero">
+    <div>
+      <h1>Clear legal advice for Grenadian businesses, families and individuals.</h1>
+      <p class="lede">Savvy Tech Consultancy Inc. advises on company and commercial matters, property, employment, wills and estates, and disputes. You get plain-language guidance and a fee estimate before any work begins.</p>
+      <div class="actions">
+        <a class="btn" href="#book" data-nav>Book a consultation</a>
+        <a class="btn ghost" href="#services" data-nav>See practice areas</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong>St. George's</strong>Serving clients across Grenada and the region</div>
+        <div><strong>Confidential</strong>Every matter handled in strict confidence</div>
+        <div><strong>Clear fees</strong>A written estimate before work starts</div>
+      </div>
+    </div>
+
+    <aside class="check" aria-labelledby="checkTitle">
+      <h2 id="checkTitle">What do you need help with?</h2>
+      <div class="meta"><span>Choose the closest match</span><span>6 common matters</span></div>
+      <div id="chooser" class="choices" role="group" aria-label="Your situation"></div>
+      <div class="result" id="choice" hidden>
+        <div class="svcname" id="cName"></div>
+        <p class="desc" id="cDesc"></p>
+        <p class="bring">Bring to your consultation</p>
+        <ul id="cBring"></ul>
+        <div class="row">
+          <a class="btn" href="#book" data-nav id="cBook">Book this consultation</a>
+          <button class="linkbtn" type="button" id="cBack">Choose again</button>
+        </div>
+      </div>
+      <p class="check-foot">General information only, not legal advice. Your choice stays in this page and is not stored.</p>
+    </aside>
+  </div>
+
+  <section class="block wrap">
+    <div class="section-head">
+      <h2>Practice areas</h2>
+      <p class="muted">Practical advice across the matters people and organisations in Grenada face most often. Every engagement starts with a consultation.</p>
+    </div>
+    <div class="services" id="homeServices"></div>
+  </section>
+
+  <section class="block wrap">
+    <div class="section-head"><h2>How an engagement works</h2></div>
+    <ol class="steps">
+      <li><h3>Enquire</h3><p>Send a short enquiry or book a time online. We reply within one business day.</p></li>
+      <li><h3>Consult</h3><p>Meet an advisor in person or on Microsoft Teams to talk through your matter.</p></li>
+      <li><h3>Advise</h3><p>You receive written advice on your options and a clear fee estimate.</p></li>
+      <li><h3>Act</h3><p>With your go-ahead, we handle the matter and keep you updated at each stage.</p></li>
+    </ol>
+  </section>
+
+  <section class="block wrap">
+    <div class="hub-band">
+      <div>
+        <h2>The Savvy Tech Knowledge Hub</h2>
+        <p>Free guides, checklists and recorded webinars on business, property, employment and family law in Grenada, including a dedicated Privacy & Data Protection section.</p>
+        <a class="btn" href="#hub" data-nav>Browse the Hub</a>
+      </div>
+      <ul class="hub-list" id="hubTeaser"></ul>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="section-head"><h2>Latest insights</h2><a href="#insights" data-nav>All insights</a></div>
+    <div class="posts" id="homePosts"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <div><h2>Not sure where to start?</h2><p class="muted" style="margin-top:6px">Book a free 20-minute introductory call and we will point you in the right direction.</p></div>
+      <a class="btn" href="#book" data-nav>Choose a time</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-services">
+  <section class="block wrap" style="padding-bottom:40px">
+    <h1>Practice areas</h1>
+    <p class="lede" style="margin-top:14px">Legal advice and representation support for businesses, families and individuals, from advisors who know how Grenada's institutions, registries and courts work.</p>
+  </section>
+  <section class="wrap" style="padding-bottom:56px"><div class="services" id="allServices"></div></section>
+  <section class="wrap"><div class="cta"><div><h2>Need help with something not listed?</h2><p class="muted" style="margin-top:6px">Tell us about it and we will say plainly whether we can help, or who can.</p></div><a class="btn" href="#contact" data-nav>Send an enquiry</a></div></section>
+</div>
+
+<div class="view" id="v-hub">
+  <section class="block wrap" style="padding-bottom:32px">
+    <h1>Knowledge Hub</h1>
+    <p class="lede" style="margin-top:14px">Guides, checklists, articles and webinars on Grenadian law, written for the people who need to use them. Free to read and download.</p>
+  </section>
+  <section class="wrap">
+    <div class="filters">
+      <label for="fSearch" class="sr">Search</label>
+      <input id="fSearch" type="search" placeholder="Search the Hub">
+      <label for="fType">Topic</label>
+      <select id="fType"><option value="">All topics</option><option>Business</option><option>Property</option><option>Employment</option><option>Family and estates</option><option>Privacy and data protection</option></select>
+      <label for="fAud">Type</label>
+      <select id="fAud"><option value="">All types</option><option>Guide</option><option>Checklist</option><option>Article</option><option>Webinar</option></select>
+    </div>
+    <div class="res-grid" id="hubGrid"></div>
+  </section>
+  <section class="block wrap">
+    <div class="two">
+      <div><h2>Get new resources by email</h2><p class="muted" style="margin-top:10px">One email a month with new guides and upcoming webinars. Unsubscribe in one click.</p></div>
+      <form id="newsForm" class="panel" novalidate>
+        <div class="field"><label for="nEmail">Email address</label><input id="nEmail" type="email" autocomplete="email"><span class="err" id="nErr" hidden></span></div>
+        <label class="consent"><input id="nConsent" type="checkbox"> I agree to receive the monthly Knowledge Hub email. See the <a href="#privacy" data-nav>Privacy Notice</a>.</label>
+        <div style="margin-top:16px"><button class="btn" type="submit">Subscribe</button></div>
+        <div id="nOk" class="success" hidden style="margin-top:16px"><h3>Subscribed</h3><p class="small">In the live site this is recorded with your consent in Savvy Tech's Microsoft Lists.</p></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-insights">
+  <section class="block wrap" style="padding-bottom:32px">
+    <h1>Insights</h1>
+    <p class="lede" style="margin-top:14px">Commentary from the Savvy Tech team on law, business and everyday legal questions in Grenada.</p>
+  </section>
+  <section class="wrap"><div class="posts" id="allPosts"></div></section>
+</div>
+
+<div class="view" id="v-article">
+  <section class="block wrap"><a class="back" href="#insights" data-nav>Back to Insights</a><article class="prose" id="articleBody"></article></section>
+</div>
+
+<div class="view" id="v-about">
+  <section class="block wrap">
+    <div class="two">
+      <div><h1>About Savvy Tech</h1></div>
+      <div><p class="lede">Savvy Tech Consultancy Inc. is a Grenadian legal consultancy based in St. George's. We give businesses, families and individuals clear, practical legal advice.</p><p class="muted" style="margin-top:14px">Our advisors handle company and commercial work, property transactions, employment matters, wills and estates, family law and disputes. We explain the law plainly and agree fees up front.</p></div>
+    </div>
+  </section>
+  <section class="block wrap">
+    <div class="section-head"><h2>What guides our work</h2></div>
+    <div class="values">
+      <div><h3>Clear advice</h3><p>You will understand your options, the risks and the likely costs before you decide anything.</p></div>
+      <div><h3>Confidential by default</h3><p>Client matters stay private, and we hold your information in our own secure systems.</p></div>
+      <div><h3>Local understanding</h3><p>Advice shaped by how Grenada's registries, courts and government offices actually operate.</p></div>
+    </div>
+  </section>
+  <section class="block wrap">
+    <div class="section-head"><h2>Our team</h2><p class="muted">Sample profiles. Final names, photos and biographies supplied by Savvy Tech.</p></div>
+    <div class="team">
+      <div class="member"><div class="avatar">MP</div><h3>Managing Partner</h3><p>Corporate and commercial law, and strategic advice to boards and business owners.</p></div>
+      <div class="member"><div class="avatar">SA</div><h3>Senior Associate</h3><p>Property, conveyancing, and wills and estates.</p></div>
+      <div class="member"><div class="avatar">AS</div><h3>Associate</h3><p>Employment, family law and dispute resolution.</p></div>
+      <div class="member"><div class="avatar">CM</div><h3>Client Manager</h3><p>First point of contact for enquiries, scheduling and matter updates.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-contact">
+  <section class="block wrap">
+    <div class="two">
+      <div>
+        <h1>Contact us</h1>
+        <p class="lede" style="margin-top:14px">Tell us briefly what you need. We reply within one business day.</p>
+        <div style="margin-top:32px;display:grid;gap:18px">
+          <div><h3>Office</h3><p class="muted">[Street address]<br>St. George's, Grenada</p></div>
+          <div><h3>Email</h3><div class="copybox"><code>ghosten@savvytechllc.net</code><button type="button" data-copy="ghosten@savvytechllc.net">Copy</button></div></div>
+          <div><h3>Phone</h3><div class="copybox"><code>+1 (473) 000-0000</code><button type="button" data-copy="+1 (473) 000-0000">Copy</button></div></div>
+          <div><h3>Hours</h3><p class="muted">Monday to Friday, 8:30 am to 4:30 pm</p></div>
+        </div>
+      </div>
+      <div class="panel">
+        <form id="enqForm" novalidate>
+          <div class="grid2">
+            <div class="field"><label for="eName">Full name</label><input id="eName" autocomplete="name"><span class="err" hidden></span></div>
+            <div class="field"><label for="eOrg">Organisation <span class="muted">(optional)</span></label><input id="eOrg" autocomplete="organization"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="eEmail">Email</label><input id="eEmail" type="email" autocomplete="email"><span class="err" hidden></span></div>
+            <div class="field"><label for="ePhone">Phone <span class="muted">(optional)</span></label><input id="ePhone" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="eTopic">What is this about?</label>
+            <select id="eTopic"><option value="">Choose a practice area</option></select><span class="err" hidden></span></div>
+          <div class="field"><label for="eMsg">How can we help?</label><textarea id="eMsg" rows="5"></textarea>
+            <span class="hint">A short summary is enough. Please do not send confidential documents through this form.</span><span class="err" hidden></span></div>
+          <label class="consent"><input id="eConsent" type="checkbox"> I agree that Savvy Tech may use these details to respond to my enquiry, as described in the <a href="#privacy" data-nav>Privacy Notice</a>.</label>
+          <span class="err" id="eConsentErr" hidden style="display:block;margin-top:6px"></span>
+          <div style="margin-top:18px"><button class="btn" type="submit">Send enquiry</button></div>
+        </form>
+        <div id="enqOk" hidden>
+          <div class="success"><h3>Enquiry sent</h3><p>Thank you. A member of the team will reply within one business day.</p></div>
+          <p class="small muted" style="margin-top:18px">Demo note. In the live site this enquiry would:</p>
+          <ul class="flow">
+            <li>Arrive in Savvy Tech's shared enquiries mailbox in Microsoft 365</li>
+            <li>Be logged in the Microsoft Lists client register</li>
+            <li>Trigger an acknowledgement email to you and an alert to the right advisor</li>
+          </ul>
+          <button class="linkbtn" type="button" id="enqAgain" style="margin-top:16px">Send another enquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-book">
+  <section class="block wrap">
+    <div class="two">
+      <div>
+        <h1>Book a consultation</h1>
+        <p class="lede" style="margin-top:14px">Choose a consultation and a time that suits you. You will get a confirmation email and a reminder the day before.</p>
+        <div class="panel" style="margin-top:28px">
+          <h3 style="margin-bottom:12px">Your booking</h3>
+          <div class="summary">
+            <div><span>Consultation</span><b id="sSvc">Not chosen</b></div>
+            <div><span>Length</span><b id="sLen">-</b></div>
+            <div><span>Date</span><b id="sDate">Not chosen</b></div>
+            <div><span>Time (AST)</span><b id="sTime">Not chosen</b></div>
+            <div><span>Where</span><b>Our office or Microsoft Teams</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <form id="bookForm" novalidate>
+          <p class="step-title">1. Consultation</p>
+          <select id="bSvc" aria-label="Consultation">
+            <option value="">Choose a consultation</option>
+            <option data-len="20 minutes">Introductory call (free)</option>
+            <option data-len="45 minutes">Business and commercial consultation</option>
+            <option data-len="45 minutes">Property consultation</option>
+            <option data-len="45 minutes">Employment consultation</option>
+            <option data-len="45 minutes">Wills, estates and family consultation</option>
+            <option data-len="45 minutes">Disputes consultation</option>
+          </select>
+          <p class="step-title">2. Date</p>
+          <div class="dates" id="bDates" role="group" aria-label="Date"></div>
+          <p class="step-title">3. Time</p>
+          <div class="slots" id="bSlots" role="group" aria-label="Time"></div>
+          <p class="step-title">4. Your details</p>
+          <div class="grid2">
+            <div class="field"><label for="bName">Full name</label><input id="bName" autocomplete="name"></div>
+            <div class="field"><label for="bEmail">Email</label><input id="bEmail" type="email" autocomplete="email"></div>
+          </div>
+          <span class="err" id="bErr" hidden style="display:block;margin-bottom:12px"></span>
+          <button class="btn" type="submit">Confirm booking</button>
+        </form>
+        <div id="bookOk" hidden>
+          <div class="success"><h3>Booking confirmed</h3><p id="bookOkText"></p></div>
+          <p class="small muted" style="margin-top:16px">Demo note. In the live site this page is Savvy Tech's own Microsoft Bookings calendar, so availability is always current and confirmations come from Outlook.</p>
+          <button class="linkbtn" type="button" id="bookAgain" style="margin-top:14px">Make another booking</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-privacy">
+  <section class="block wrap"><article class="prose">
+    <h1>Privacy Notice</h1>
+    <p class="muted" style="margin-top:10px">Sample structure only. Final wording to be drafted by Savvy Tech.</p>
+    <h2>Who we are</h2><p>Savvy Tech Consultancy Inc. is responsible for personal data collected through this website.</p>
+    <h2>What we collect</h2><ul><li>Details you give us in enquiry, booking and subscription forms</li><li>Website usage statistics, only if you accept analytics cookies</li></ul>
+    <h2>Why we use it</h2><p>To respond to your enquiry, manage your booking, send resources you asked for, and improve this website.</p>
+    <h2>Where it is kept</h2><p>Form submissions are delivered to our Microsoft 365 systems and removed from the web server. We do not sell personal data.</p>
+    <h2>Your rights</h2><p>You can ask to see, correct or delete the personal data we hold about you. Contact us using the details on the Contact page.</p>
+  </article></section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="#home" data-nav style="margin:0"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--lagoon)" stroke-width="2"/><ellipse cx="20" cy="20" rx="7.5" ry="17" fill="none" stroke="var(--lagoon)" stroke-width="1.5"/><path d="M3 20h34M6 11h28M6 29h28" stroke="var(--lagoon)" stroke-width="1.2"/><circle cx="20" cy="20" r="3" fill="var(--nutmeg)"/></svg><div><b>Savvy Tech</b><span>Consultancy Inc.</span></div></a><p class="muted small" style="margin-top:14px;max-width:32ch">Legal consultancy for businesses, families and individuals, from St. George's, Grenada.</p></div>
+      <div><h4>Practice areas</h4><ul><li><a href="#services" data-nav>Business and commercial</a></li><li><a href="#services" data-nav>Property</a></li><li><a href="#services" data-nav>Employment</a></li><li><a href="#services" data-nav>Wills and estates</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#hub" data-nav>Knowledge Hub</a></li><li><a href="#insights" data-nav>Insights</a></li><li><a href="#hub" data-nav>Webinars</a></li></ul></div>
+      <div><h4>Firm</h4><ul><li><a href="#about" data-nav>About</a></li><li><a href="#contact" data-nav>Contact</a></li><li><a href="#book" data-nav>Book a consultation</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Savvy Tech Consultancy Inc. All rights reserved.</span><span><a href="#privacy" data-nav>Privacy Notice</a> · <button class="linkbtn" type="button" id="cookieOpen" style="font-size:.82rem">Cookie settings</button></span></div>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="ckTitle" hidden>
+  <h3 id="ckTitle">Cookies on this site</h3>
+  <p>We use essential cookies to make the site work. With your permission we also use analytics cookies to understand which pages are useful. Nothing is shared for advertising.</p>
+  <div class="row"><button class="btn" type="button" data-ck="all">Accept analytics</button><button class="btn ghost" type="button" data-ck="essential">Essential only</button></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const ICONS={
+ building:'<path d="M7 32V8l11-4 11 4v24"/><path d="M12 13h3M21 13h3M12 19h3M21 19h3M15 32v-6h6v6"/>',
+ home:'<path d="M4 17L18 5l14 12"/><path d="M8 14v17h20V14"/><path d="M15 31v-8h6v8"/>',
+ people:'<circle cx="13" cy="12" r="4"/><circle cx="24" cy="13" r="3"/><path d="M5 30c0-5 4-8 8-8s8 3 8 8M20 23c4-1 10 1 10 7"/>',
+ doc:'<path d="M9 4h13l6 6v22H9z"/><path d="M22 4v6h6M13 17h10M13 22h10M13 27h6"/>',
+ heart:'<path d="M18 30S5 22 5 13a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 9-13 17-13 17z"/>',
+ scale:'<path d="M18 5v26M10 31h16M7 10h22"/><path d="M7 10l-4 9h8zM29 10l-4 9h8z"/>',
+ shield:'<path d="M18 4l11 4v8c0 7-5 12-11 14C12 28 7 23 7 16V8z"/><path d="M13 17l4 4 7-8"/>',
+ spark:'<path d="M18 4v8M18 24v8M4 18h8M24 18h8M8 8l5 5M23 23l5 5M28 8l-5 5M13 23l-5 5"/>'
+};
+const SERVICES=[
+ {t:"Business and commercial",d:"Company formation, shareholder agreements, commercial contracts and corporate governance.",i:"building"},
+ {t:"Property and conveyancing",d:"Buying and selling land and homes, title searches, leases and Alien Landholding Licence applications.",i:"home"},
+ {t:"Employment",d:"Employment contracts, workplace policies, disciplinary matters and advice on terminations.",i:"people"},
+ {t:"Wills, estates and probate",d:"Wills, estate planning, and applications for probate and letters of administration.",i:"doc"},
+ {t:"Family law",d:"Separation and divorce, custody and access, maintenance and family agreements.",i:"heart"},
+ {t:"Dispute resolution",d:"Negotiation, mediation and support through litigation, aiming to resolve matters early.",i:"scale"},
+ {t:"Regulatory and compliance",d:"Licensing, regulatory filings, and privacy and data protection obligations.",i:"shield"},
+ {t:"Intellectual property",d:"Trademarks, copyright and protecting your brand, creative work and business names.",i:"spark"}
+];
+function svcCard(s){return `<article class="svc"><svg class="ico" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[s.i]}</svg><h3>${s.t}</h3><p>${s.d}</p><a href="#contact" data-nav data-topic="${s.t}">Enquire about this</a></article>`}
+document.getElementById('homeServices').innerHTML=SERVICES.slice(0,4).map(svcCard).join('');
+document.getElementById('allServices').innerHTML=SERVICES.map(svcCard).join('');
+const topicSel=document.getElementById('eTopic');
+SERVICES.forEach(s=>{const o=document.createElement('option');o.textContent=s.t;topicSel.appendChild(o)});
+topicSel.insertAdjacentHTML('beforeend','<option>Something else</option>');
+
+/* service chooser */
+const CHOICES=[
+ {l:"Starting or running a business",i:"building",s:"Business and commercial",d:"We can help you choose a structure, register the company and put sound agreements in place.",b:["Your proposed business name and activity","Names and details of directors and shareholders","Any draft agreements you already have"],k:"Business and commercial consultation"},
+ {l:"Buying, selling or leasing property",i:"home",s:"Property and conveyancing",d:"We check title, prepare the transfer documents and guide you through registration.",b:["The property address or parcel details","Any sale agreement or offer letter","Your ID and, if you are not a national, your passport"],k:"Property consultation"},
+ {l:"An issue at work",i:"people",s:"Employment",d:"Whether you are an employer or an employee, we explain your rights and the best way forward.",b:["Your contract of employment","Letters or emails about the issue","A short timeline of what happened"],k:"Employment consultation"},
+ {l:"A will or a loved one's estate",i:"doc",s:"Wills, estates and probate",d:"We prepare wills and guide families through probate and the administration of an estate.",b:["A list of main assets and who should inherit","The existing will, if there is one","Death certificate, for an estate matter"],k:"Wills, estates and family consultation"},
+ {l:"A family matter",i:"heart",s:"Family law",d:"We give calm, confidential advice on separation, children and maintenance.",b:["Marriage or birth certificates, if relevant","Any court orders or agreements","A note of the questions you want answered"],k:"Wills, estates and family consultation"},
+ {l:"A dispute or claim",i:"scale",s:"Dispute resolution",d:"We assess the strength of your position and look for the quickest fair resolution.",b:["Contracts, invoices or receipts involved","Correspondence with the other party","Any court papers you have received"],k:"Disputes consultation"}
+];
+const ch=document.getElementById('chooser'),cr=document.getElementById('choice');
+ch.innerHTML=CHOICES.map((c,i)=>`<button type="button" data-c="${i}"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[c.i]}</svg>${c.l}</button>`).join('');
+let chosen=null;
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=CHOICES[+b.dataset.c];chosen=c;document.getElementById('cName').textContent=c.s;document.getElementById('cDesc').textContent=c.d;document.getElementById('cBring').innerHTML=c.b.map(x=>`<li>${x}</li>`).join('');ch.hidden=true;cr.hidden=false});
+document.getElementById('cBack').addEventListener('click',()=>{ch.hidden=false;cr.hidden=true});
+document.getElementById('cBook').addEventListener('click',()=>{if(!chosen)return;const sel=document.getElementById('bSvc');[...sel.options].forEach(o=>{if(o.text===chosen.k)sel.value=o.value});setTimeout(upd,0)});
+
+const HUB=[
+ {t:"Choosing a business structure in Grenada",ty:"Business",k:"Guide",d:"Sole trader, partnership or company: the main differences and what each one means for you.",m:"PDF, 12 pages"},
+ {t:"Checklist for buying land or a home",ty:"Property",k:"Checklist",d:"The checks to make before you sign, from title to surveys and taxes.",m:"PDF, 4 pages"},
+ {t:"Writing a will: a plain-language guide",ty:"Family and estates",k:"Guide",d:"What a will should cover, who can witness it and how to keep it safe.",m:"PDF, 8 pages"},
+ {t:"Employment contracts that protect both sides",ty:"Employment",k:"Webinar",d:"Recorded session on the clauses every employer should get right.",m:"45 min recording"},
+ {t:"What happens when someone dies without a will",ty:"Family and estates",k:"Article",d:"How an estate is administered and who may be entitled to inherit.",m:"7 min read"},
+ {t:"A plain-language guide to the Data Protection Act, 2023",ty:"Privacy and data protection",k:"Guide",d:"What the Act covers, who it applies to and the principles organisations should know.",m:"PDF, 18 pages"},
+ {t:"Data mapping checklist for small businesses",ty:"Privacy and data protection",k:"Checklist",d:"Find out what personal data you hold, where it lives and who can see it.",m:"PDF, 4 pages"},
+ {t:"Getting ready for the Information Commission",ty:"Privacy and data protection",k:"Webinar",d:"Recorded session on the regulator's role and what organisations should prepare.",m:"52 min recording"},
+ {t:"Shareholder agreements: why they matter",ty:"Business",k:"Article",d:"How a short agreement now can prevent costly disputes between owners later.",m:"6 min read"}
+];
+function resCard(r){const act=r.k==="Webinar"?"Watch":(r.k==="Article"?"Read":"Download");return `<article class="res"><div class="top"><span class="chip ${r.k==="Webinar"?"webinar":""}">${r.k}</span><span class="small muted">${r.ty}</span></div><h3>${r.t}</h3><p>${r.d}</p><div class="foot"><span>${r.m}</span><button type="button" data-res="${act}">${act}</button></div></article>`}
+document.getElementById('hubTeaser').innerHTML=[0,1,2,5].map(i=>HUB[i]).map(r=>`<li><span class="t">${r.t}</span><span class="k">${r.ty}</span></li>`).join('');
+const fS=document.getElementById('fSearch'),fT=document.getElementById('fType'),fA=document.getElementById('fAud'),grid=document.getElementById('hubGrid');
+function renderHub(){const q=fS.value.trim().toLowerCase();const list=HUB.filter(r=>(!fT.value||r.ty===fT.value)&&(!fA.value||r.k===fA.value)&&(!q||(r.t+" "+r.d).toLowerCase().includes(q)));grid.innerHTML=list.length?list.map(resCard).join(''):'<div class="empty" style="grid-column:1/-1">No resources match these filters. Try clearing the search or choosing "All topics".</div>'}
+[fS,fT,fA].forEach(el=>el.addEventListener('input',renderHub));renderHub();
+
+const POSTS=[
+ {id:"structure",t:"Sole trader, partnership or company: choosing the right structure",d:"2026-09-15",x:"The structure you choose affects your liability, your taxes and how easily the business can grow.",seed:3},
+ {id:"land",t:"Five checks to make before you buy land in Grenada",d:"2026-08-28",x:"A clear title and the right approvals save buyers from expensive surprises later.",seed:7},
+ {id:"wills",t:"Why every adult with property or children should have a will",d:"2026-08-04",x:"A will gives your family certainty and can make the administration of your estate much simpler.",seed:11}
+];
+const BODIES={
+ structure:`<p>Many businesses in Grenada start as sole traders. As they grow, owners often ask whether to form a partnership or incorporate a company.</p><h2>The main options</h2><ul><li><b>Sole trader:</b> simple and inexpensive, but the owner is personally liable for business debts</li><li><b>Partnership:</b> shared ownership and decision-making, ideally governed by a written partnership agreement</li><li><b>Company:</b> a separate legal entity registered with the Corporate Affairs and Intellectual Property Office, which can limit owners' personal liability</li></ul><h2>Questions to ask</h2><p>Consider the risks the business carries, how you plan to raise money, and whether you may bring in new owners. The right answer depends on your circumstances.</p><p>To talk it through, <a href="#book" data-nav>book a consultation</a>.</p><p class="small muted">Sample article for demonstration. Final content to be written and reviewed by Savvy Tech.</p>`,
+ land:`<p>Buying land is one of the biggest financial decisions most people make. A few checks at the start reduce the risk of problems later.</p><h2>The checks</h2><ul><li>Confirm the seller's title and look for any charges or claims on the land</li><li>Check that the boundaries on the ground match the survey plan</li><li>Understand the taxes and fees involved in the transfer</li><li>If you are not a Grenadian national, ask whether you need an Alien Landholding Licence</li><li>Have a lawyer review the sale agreement before you sign</li></ul><p class="small muted">Sample article for demonstration.</p>`,
+ wills:`<p>Without a will, the law decides who inherits your property, and administering the estate can take longer.</p><h2>What a will does</h2><ul><li>Names who should receive your property</li><li>Appoints executors you trust to manage your estate</li><li>Lets you suggest guardians for young children</li></ul><p>Review your will after major life events such as marriage, the birth of a child or buying property.</p><p class="small muted">Sample article for demonstration.</p>`
+};
+const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${["January","February","March","April","May","June","July","August","September","October","November","December"][+m-1]} ${y}`};
+function postCard(p){return `<article class="post"><div class="cover"><canvas data-seed="${p.seed}" aria-hidden="true"></canvas></div><span class="when">${fmt(p.d)}</span><h3><a href="#post-${p.id}" data-nav style="color:inherit;text-decoration:none">${p.t}</a></h3><p>${p.x}</p><a href="#post-${p.id}" data-nav style="font-weight:600;font-size:.92rem">Read article</a></article>`}
+document.getElementById('homePosts').innerHTML=POSTS.map(postCard).join('');
+document.getElementById('allPosts').innerHTML=POSTS.map(postCard).join('');
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function drawCovers(){document.querySelectorAll('canvas[data-seed]').forEach(c=>{const r=c.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);let s=+c.dataset.seed;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};g.fillStyle=css('--lagoon-tint');g.fillRect(0,0,r.width,r.height);g.strokeStyle=css('--lagoon');g.globalAlpha=.55;g.lineWidth=1;const rows=14;for(let i=0;i<rows;i++){g.beginPath();const y0=(i+1)*r.height/(rows+1);const amp=6+rnd()*14,f=.01+rnd()*.02,ph=rnd()*6;for(let x=0;x<=r.width;x+=4){const y=y0+Math.sin(x*f+ph)*amp*Math.sin(i/2);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.globalAlpha=1;g.fillStyle=css('--nutmeg');g.beginPath();g.arc(r.width*(.2+rnd()*.6),r.height*(.3+rnd()*.4),5,0,7);g.fill()})}
+
+const VIEWS=["home","services","hub","insights","about","contact","book","privacy"];
+function route(){let h=(location.hash||"#home").slice(1);let v=h;if(h.startsWith("post-")){const p=POSTS.find(x=>"post-"+x.id===h);if(p){document.getElementById('articleBody').innerHTML=`<span class="when muted small">${fmt(p.d)}</span><h1 style="margin-top:8px">${p.t}</h1>${BODIES[p.id]}`;v="article"}else v="home"}else if(!VIEWS.includes(h))v="home";document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==="v-"+v));document.querySelectorAll('nav.main a').forEach(a=>{const t=a.getAttribute('href').slice(1);const on=t===v||(v==="article"&&t==="insights");if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});nav.classList.remove('open');tog.setAttribute('aria-expanded','false');window.scrollTo(0,0);requestAnimationFrame(drawCovers)}
+const nav=document.getElementById('mainNav'),tog=document.getElementById('menuToggle');
+tog.addEventListener('click',()=>{const o=nav.classList.toggle('open');tog.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');if(a){topicSel.value=a.dataset.topic}});
+window.addEventListener('hashchange',route);route();
+window.addEventListener('resize',()=>requestAnimationFrame(drawCovers));
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',drawCovers);
+
+const toastEl=document.getElementById('toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,2600)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const v=b.dataset.copy;navigator.clipboard?.writeText(v).then(()=>toast('Copied'),()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected. Press Ctrl+C to copy')})}
+ const r=e.target.closest('[data-res]');if(r){toast(`Demo: "${r.dataset.res}" opens the resource in the live site`)}});
+
+const enq=document.getElementById('enqForm');
+function setErr(id,msg){const f=document.getElementById(id).closest('.field');const e=f.querySelector('.err');e.textContent=msg||'';e.hidden=!msg}
+enq.addEventListener('submit',e=>{e.preventDefault();const name=eName.value.trim(),em=eEmail.value.trim(),tp=eTopic.value,msg=eMsg.value.trim();
+ setErr('eName',name?'':'Enter your name.');setErr('eEmail',/^\S+@\S+\.\S+$/.test(em)?'':'Enter an email address like name@example.com.');setErr('eTopic',tp?'':'Choose a practice area so we can route your enquiry.');setErr('eMsg',msg.length>=10?'':'Add a short description, at least 10 characters.');
+ const ce=document.getElementById('eConsentErr');ce.textContent=eConsent.checked?'':'Tick the box so we can use your details to reply.';ce.hidden=eConsent.checked;
+ if(name&&/^\S+@\S+\.\S+$/.test(em)&&tp&&msg.length>=10&&eConsent.checked){enq.hidden=true;document.getElementById('enqOk').hidden=false}});
+document.getElementById('enqAgain').addEventListener('click',()=>{enq.reset();enq.hidden=false;document.getElementById('enqOk').hidden=true});
+
+document.getElementById('newsForm').addEventListener('submit',e=>{e.preventDefault();const em=nEmail.value.trim(),err=document.getElementById('nErr');let m='';if(!/^\S+@\S+\.\S+$/.test(em))m='Enter an email address like name@example.com.';else if(!nConsent.checked)m='Tick the box to confirm you want the monthly email.';err.textContent=m;err.hidden=!m;document.getElementById('nOk').hidden=!!m});
+
+const bDates=document.getElementById('bDates'),bSlots=document.getElementById('bSlots');let bD=null,bT=null;
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+(function(){const d=new Date();let n=0;while(n<10){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)continue;const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.label=`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;b.dataset.seed=d.getDate();b.innerHTML=`<small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small>`;bDates.appendChild(b);n++}})();
+const TIMES=["9:00","9:30","10:00","10:30","11:00","1:00","1:30","2:00","2:30","3:00","3:30","4:00"];
+function renderSlots(seed){bSlots.innerHTML=TIMES.map((t,i)=>{const busy=seed!=null&&((i*7+seed)%5===0);const ap=i<5?"am":"pm";return `<button type="button" aria-pressed="false" ${busy?'disabled aria-label="'+t+' '+ap+' unavailable"':''} data-t="${t} ${ap}">${t} ${ap}</button>`}).join('')}
+renderSlots(null);bSlots.querySelectorAll('button').forEach(b=>b.disabled=true);
+bDates.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bDates.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));bD=b.dataset.label;bT=null;renderSlots(+b.dataset.seed);upd()});
+bSlots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bSlots.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));bT=b.dataset.t;upd()});
+const bSvc=document.getElementById('bSvc');bSvc.addEventListener('change',upd);
+function upd(){const o=bSvc.selectedOptions[0];sSvc.textContent=bSvc.value||'Not chosen';sLen.textContent=(bSvc.value&&o?.dataset.len)||'-';sDate.textContent=bD||'Not chosen';sTime.textContent=bT||'Not chosen'}
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const err=document.getElementById('bErr');let m='';if(!bSvc.value)m='Choose a consultation.';else if(!bD)m='Choose a date.';else if(!bT)m='Choose a time.';else if(!bName.value.trim())m='Enter your name.';else if(!/^\S+@\S+\.\S+$/.test(bEmail.value.trim()))m='Enter an email address like name@example.com.';err.textContent=m;err.hidden=!m;if(m)return;document.getElementById('bookForm').hidden=true;document.getElementById('bookOk').hidden=false;document.getElementById('bookOkText').textContent=`${bSvc.value} on ${bD} at ${bT}. A confirmation would be sent to ${bEmail.value.trim()}.`});
+document.getElementById('bookAgain').addEventListener('click',()=>{const f=document.getElementById('bookForm');f.reset();f.hidden=false;document.getElementById('bookOk').hidden=true;bD=bT=null;bDates.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));renderSlots(null);bSlots.querySelectorAll('button').forEach(b=>b.disabled=true);upd()});
+
+const ck=document.getElementById('cookie');let ckChoice=null;try{ckChoice=localStorage.getItem('atlas-ck')}catch(e){}
+if(!ckChoice)ck.hidden=false;
+ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem('atlas-ck',b.dataset.ck)}catch(e){}ck.hidden=true;toast(b.dataset.ck==='all'?'Analytics cookies accepted':'Essential cookies only')});
+document.getElementById('cookieOpen').addEventListener('click',()=>ck.hidden=false);
+</script>
+
+</body></html>

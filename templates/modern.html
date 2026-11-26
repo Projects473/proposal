@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Savvy Tech | Modern template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Modern product-style layout in the spirit of semrush.com: warm off-white ground, near-black type, lavender and mint panels, black pill buttons, a central search bar, condensed uppercase section titles, dark striped band. One deliberate light look. */
+:root{--bg:#F6F5F1;--ink:#121212;--soft:#5E5E5A;--lav:#C8B4FF;--lav-d:#9B7BF5;--mint:#D3EEE2;--mint-d:#2E7D5B;--dark:#141416;--line:#E2E0D9;--white:#fff;--bad:#B3261E;
+--f-h:"Inter Tight","Inter","Segoe UI",Arial,sans-serif;--f-b:"Inter","Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-b);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-h);margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}p{margin:0}a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--lav-d);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.promo{background:var(--lav);font-size:12.5px;text-align:center;padding:8px 16px;font-weight:600}.promo b{text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(246,245,241,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;min-height:70px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto;line-height:1}
+.logo svg{width:28px;height:28px}.logo b{font:800 20px var(--f-h);letter-spacing:.02em}.logo small{display:block;font-size:10.5px;color:var(--soft);font-weight:500;margin-top:2px}
+nav.main{display:flex;gap:26px}nav.main a{text-decoration:none;font-weight:500;font-size:14.5px}nav.main a:hover{color:var(--lav-d)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font:600 14.5px/1 var(--f-b);text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:#fff}
+.pill:hover{background:#333}.pill.ghost{background:transparent;color:var(--ink)}.pill.ghost:hover{background:#fff}.pill.lav{background:var(--lav);border-color:var(--lav);color:var(--ink)}.pill.lav:hover{background:#B79BFF}
+.pill.white{background:#fff;color:var(--ink);border-color:#fff}
+.burger{display:none;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 14px;font:600 13px var(--f-b);cursor:pointer}
+@media(max-width:960px){nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line)}nav.main.open{display:flex}.burger{display:block}.bar .ghost{display:none}}
+@media(max-width:520px){.bar .pill:not(.ghost){display:none}}
+.hero{text-align:center;padding-block:76px 50px}
+.hero h1{font-size:clamp(42px,7vw,86px);font-weight:700;max-width:14ch;margin:0 auto}
+.hero p.sub{font-size:18px;color:var(--soft);max-width:44ch;margin:22px auto 30px}
+.search{display:flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:7px 7px 7px 22px;max-width:640px;margin:0 auto;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.search input{flex:1;min-width:0;border:none;background:none;font:inherit;font-size:16px;padding:10px 0}.search input:focus{outline:none}
+.search .pill{background:var(--lav);border-color:var(--lav);color:var(--ink);padding:13px 20px}
+.match{max-width:640px;margin:16px auto 0;text-align:left;background:#fff;border-radius:22px;padding:22px 24px;border:1.5px solid var(--ink)}
+.match small{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}.match h3{font-size:26px;margin:6px 0 8px}.match p{color:var(--soft);font-size:15px}.match .r{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.examples{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13.5px;color:var(--soft)}.examples button{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;cursor:pointer;color:var(--ink)}.examples button:hover{background:#fff}
+.duo{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:20px}
+.panel{border-radius:24px;padding:32px;position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;min-width:0}
+.panel.lav{background:var(--lav)}.panel.mint{background:var(--mint)}
+.panel::before{content:"";position:absolute;right:-40px;top:-40px;width:260px;height:260px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 2px,transparent 2px 12px);border-radius:50%;pointer-events:none}
+.panel h2{font-size:clamp(28px,3.2vw,40px);font-weight:700;max-width:12ch;position:relative}
+.panel.lav h2,.panel.lav p{max-width:min(40ch,46%)}
+@media(max-width:900px){.panel.lav h2,.panel.lav p{max-width:40ch}}
+.panel p{margin-top:14px;max-width:40ch;position:relative}.panel .pill{margin-top:auto;align-self:flex-start;position:relative}
+.ui{position:absolute;right:28px;bottom:28px;width:min(46%,380px);background:#fff;border-radius:16px;padding:16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);font-size:13px}
+.ui h4{margin:0 0 10px;font:700 14px var(--f-h)}.ui li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #eee}.ui ul{list-style:none;margin:0;padding:0}.ui li span{color:var(--mint-d);font-weight:600}
+@media(max-width:600px){.search{flex-direction:column;align-items:stretch;border-radius:22px;padding:10px}.search input{padding:8px 6px}.search .pill{justify-content:center}}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.ui{position:relative;right:auto;bottom:auto;width:auto;margin:20px 0}}
+.ticker{padding-block:40px;display:flex;gap:44px;flex-wrap:wrap;justify-content:center;font:700 22px var(--f-h);color:#9C9A92;letter-spacing:-.01em}
+.darkband{background:var(--dark);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.darkband::before{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:repeating-linear-gradient(90deg,rgba(200,180,255,.0) 0 18px,rgba(200,180,255,.28) 18px 20px),linear-gradient(0deg,rgba(155,123,245,.35),transparent);pointer-events:none}
+.darkband h2{color:#fff;font-size:clamp(34px,4.4vw,58px);font-weight:700;position:relative}.darkband p{color:#C9C9CF;margin:16px 0 24px;position:relative;max-width:42ch}.darkband .pill{position:relative}
+.sum{background:#fff;color:var(--ink);border-radius:18px;padding:22px;position:relative;font-size:14px}
+.sum .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sum h4{margin:0;font:700 17px var(--f-h)}.sum .tag{font-size:11.5px;font-weight:600;background:var(--mint);color:var(--mint-d);border-radius:999px;padding:4px 10px}
+.sum dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.sum dl div{background:var(--bg);border-radius:12px;padding:12px}.sum dt{font-size:11.5px;color:var(--soft)}.sum dd{margin:4px 0 0;font:700 18px var(--f-h)}
+.sum .nx{margin-top:12px;background:var(--lav);border-radius:12px;padding:12px;font-weight:500}
+@media(max-width:900px){.darkband{grid-template-columns:1fr}}
+section{padding-block:96px;scroll-margin-top:80px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.cap{font-family:var(--f-h);font-weight:800;font-size:clamp(34px,4.6vw,60px);text-transform:uppercase;letter-spacing:-.02em;line-height:.98;margin-top:10px;font-stretch:condensed}
+.rowhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:20px;cursor:pointer}.arrows button:hover{background:#fff}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.sol{scroll-snap-align:start;background:#E3F1EA;border-radius:22px;padding:24px;min-height:260px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;position:relative}
+.sol:nth-child(3n+2){background:#ECE5FF}.sol:nth-child(3n){background:#fff}
+.sol small{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}.sol h3{font-size:24px;font-weight:700}.sol p{color:var(--soft);font-size:14.5px}
+.sol .plus{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:20px;line-height:1}
+.sol:hover .plus{background:var(--ink);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.st{display:grid;grid-template-columns:120px minmax(0,1fr);border-radius:22px;overflow:hidden;background:#fff;min-height:150px}
+.st .ar{background:linear-gradient(160deg,var(--lav),var(--mint));display:grid;place-items:center}.st .ar svg{width:44px;height:44px}
+.st div:last-child{padding:24px 26px;background:var(--dark);color:#fff}.st b{display:block;font:700 54px/1 var(--f-h);letter-spacing:-.03em}.st span{display:block;margin-top:8px;color:#C9C9CF}
+@media(max-width:760px){.stats{grid-template-columns:1fr}.st{grid-template-columns:90px minmax(0,1fr)}}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.rc{background:#fff;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);min-width:0}
+.rc small{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lav-d)}.rc h3{font-size:22px;font-weight:700}.rc p{color:var(--soft);font-size:14.5px}.rc .pill{margin-top:auto;align-self:flex-start;padding:9px 16px;font-size:13.5px}
+@media(max-width:900px){.res{grid-template-columns:1fr}}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+.card{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:20px}.seg button{border:none;background:none;border-radius:999px;padding:10px 18px;font:600 14px var(--f-b);cursor:pointer;color:var(--soft)}.seg button[aria-selected="true"]{background:var(--ink);color:#fff}
+.f{margin-bottom:14px}.f label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+.consent{display:flex;gap:10px;font-size:13.5px;color:var(--soft);margin-bottom:14px}.consent input{width:auto;margin-top:4px}
+.err{color:var(--bad);font-size:14px;font-weight:500;margin-bottom:10px}
+.ok{background:var(--mint);border-radius:18px;padding:20px}.ok h3{font-size:22px;margin-bottom:4px}
+.kit-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kit-slot{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:9px 6px;font:inherit;line-height:1.3;cursor:pointer;color:var(--ink)}.kit-slot b{display:block;font-size:14px}.kit-slot small{font-size:11.5px;color:var(--soft)}
+.kit-slot[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.kit-slot[aria-pressed="true"] small{color:#ccc}
+.copy{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.copy code{font-family:var(--f-b);user-select:all}.copy button{border:1.5px solid var(--ink);background:none;border-radius:999px;font:600 11.5px var(--f-b);padding:3px 10px;cursor:pointer}
+.facts{display:grid;gap:16px;margin-top:26px}.facts div{border-top:1px solid var(--line);padding-top:14px}.facts small{display:block;font-size:12px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:900px){.contact{grid-template-columns:1fr}.kit-slots{grid-template-columns:repeat(2,1fr)}}
+footer{background:var(--dark);color:#A9A9B0;padding-block:64px 28px;font-size:14px;margin-top:40px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}.fg h4{color:#fff;font:700 15px var(--f-h);margin:0 0 14px}.fg ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.fg a{color:#A9A9B0;text-decoration:none}.fg a:hover{color:#fff}
+.big{font:800 clamp(60px,14vw,190px)/0.85 var(--f-h);letter-spacing:-.05em;color:#26262A;margin-top:46px;text-transform:uppercase}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #2A2A2E;margin-top:20px;padding-top:20px;font-size:13px}.legal button{background:none;border:none;color:#A9A9B0;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}}
+#cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;background:#fff;border-radius:22px;padding:22px;z-index:50;box-shadow:0 20px 60px -20px rgba(0,0,0,.4)}#cookie p{font-size:14px;color:var(--soft);margin:6px 0 14px}#cookie .r{display:flex;gap:10px;flex-wrap:wrap}
+.kit-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;z-index:60}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<div class="promo"><b>Demo</b>Website template by Savvy Tech. Sample content. Forms and bookings do not send anything.</div>
+<header><div class="wrap bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#121212"/><path d="M8 19l6-11 6 11M10.5 15h7" stroke="#C8B4FF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>SAVVY TECH</b><small>Consultancy Inc.</small></span></a>
+  <nav class="main" id="nav9" aria-label="Main"><a href="#solutions">Practice areas</a><a href="#why">Why Savvy Tech</a><a href="#resources">Knowledge Hub</a><a href="#contact">Contact</a></nav>
+  <button class="burger" data-menu-toggle="nav9" aria-expanded="false">Menu</button>
+  <a class="pill ghost" href="#contact">Contact us</a><a class="pill" href="#contact" data-open-book>Book a consultation</a>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <h1>Find the right legal help, fast</h1>
+    <p class="sub">Clear, practical legal advice for businesses, families and individuals in Grenada, with fees agreed before any work begins.</p>
+    <form class="search" id="finder" role="search"><label for="q" class="sr" style="position:absolute;left:-9999px">Describe your situation</label><input id="q" placeholder="Describe your situation, e.g. buying land in St. David's" autocomplete="off"><button class="pill" type="submit">Find my practice area</button></form>
+    <div class="examples"><span>Try:</span><button type="button" data-ex="I want to start a company with a partner">Starting a company</button><button type="button" data-ex="My employer dismissed me without notice">Dismissed at work</button><button type="button" data-ex="I need to write a will">Writing a will</button></div>
+    <div class="match" id="match" hidden aria-live="polite"></div>
+  </div>
+  <div class="duo">
+    <div class="panel lav"><h2>Legal advice for growing businesses</h2><p>Company formation, contracts, employment and governance, explained in plain language and priced up front.</p>
+      <div class="ui" aria-hidden="true"><h4>Business services</h4><ul><li>Company formation<span>Available</span></li><li>Shareholder agreements<span>Available</span></li><li>Employment contracts<span>Available</span></li><li>Trademark registration<span>Available</span></li></ul></div>
+      <a class="pill" href="#solutions">Explore business services</a></div>
+    <div class="panel mint"><h2>Help for individuals and families</h2><p>Property, wills, estates and family matters, handled with care and in confidence.</p><a class="pill ghost" href="#solutions">See how we help</a></div>
+  </div>
+  <div class="ticker" aria-label="Common matters"><span>Company formation</span><span>Land purchases</span><span>Wills</span><span>Probate</span><span>Employment</span><span>Trademarks</span></div>
+  <div class="darkband" id="why">
+    <div><h2>Clear answers. Written down.</h2><p>After every consultation you receive a short written summary: your options, the recommended next step and a fee estimate. No surprises.</p><a class="pill white" href="#contact">Book a consultation</a></div>
+    <div class="sum"><div class="t"><h4>Example advice summary</h4><span class="tag">Sample</span></div>
+      <dl><div><dt>Matter</dt><dd>Land purchase</dd></div><div><dt>Practice area</dt><dd>Property</dd></div><div><dt>Fee estimate</dt><dd>Agreed in writing</dd></div><div><dt>Reply time</dt><dd>1 business day</dd></div></dl>
+      <div class="nx">Next step: title search and review of the sale agreement before you sign.</div></div>
+  </div>
+</div>
+
+<section id="solutions"><div class="wrap">
+  <div class="rowhead"><div><div class="eyebrow">Practice areas (8)</div><h2 class="cap">Get advice.<br>Get clarity.<br>Get it in writing.</h2></div><div class="arrows"><button type="button" aria-label="Scroll left" data-rail="-1">&larr;</button><button type="button" aria-label="Scroll right" data-rail="1">&rarr;</button></div></div>
+  <div class="rail" id="rail"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><div><div class="eyebrow">Stats and facts</div><h2 class="cap">What you get when<br>you work with Savvy Tech</h2></div><a class="pill ghost" href="#contact">Talk to us</a></div>
+  <div class="stats">
+    <div class="st"><div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><div><b>1 day</b><span>Reply to every enquiry</span></div></div>
+    <div class="st"><div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><div><b>45 min</b><span>Standard consultation, in person or on Teams</span></div></div>
+    <div class="st"><div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><div><b>8</b><span>Practice areas under one roof</span></div></div>
+    <div class="st"><div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><div><b>Free</b><span>20-minute introductory call</span></div></div>
+  </div>
+</div></section>
+
+<section id="resources" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Knowledge Hub</div><h2 class="cap">Free guides and webinars</h2>
+  <div class="res">
+    <article class="rc"><small>Business guide</small><h3>Choosing a business structure in Grenada</h3><p>Sole trader, partnership or company, and what each means for you.</p><button class="pill" type="button" data-toast="Demo: opens the guide in the live site">Read the guide</button></article>
+    <article class="rc"><small>Property checklist</small><h3>Checks to make before you buy land</h3><p>Title, boundaries, taxes and approvals, in one checklist.</p><button class="pill" type="button" data-toast="Demo: opens the checklist in the live site">Get the checklist</button></article>
+    <article class="rc"><small>Privacy collection</small><h3>Guide to the Data Protection Act, 2023</h3><p>Part of the dedicated Privacy and Data Protection collection, with webinars.</p><button class="pill" type="button" data-toast="Demo: opens the privacy collection in the live site">Explore collection</button></article>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap contact">
+  <div><div class="eyebrow">Contact</div><h2 class="cap">Talk to an advisor</h2><p style="color:var(--soft);margin-top:14px;max-width:44ch">Send an enquiry or book a time. In the live site, enquiries reach Savvy Tech's Microsoft 365 mailbox and bookings use Microsoft Bookings.</p>
+    <div class="facts"><div><small>Email</small><span class="copy"><code>ghosten@savvytechllc.net</code><button type="button" data-copy="ghosten@savvytechllc.net">Copy</button></span></div><div><small>Phone</small><span class="copy"><code>+1 (473) 000-0000</code><button type="button" data-copy="+1 (473) 000-0000">Copy</button></span></div><div><small>Office</small>[Street address], St. George's, Grenada</div></div></div>
+  <div class="card">
+    <div class="seg" role="tablist"><button role="tab" id="t9a" aria-selected="true" aria-controls="p9a">Send an enquiry</button><button role="tab" id="t9b" aria-selected="false" aria-controls="p9b">Book a time</button></div>
+    <div id="p9a" role="tabpanel" aria-labelledby="t9a">
+      <form data-form novalidate data-success="ok9">
+        <div class="two"><div class="f"><label for="e9n">Full name</label><input id="e9n" required data-label="your name" autocomplete="name"></div><div class="f"><label for="e9e">Email</label><input id="e9e" type="email" required data-label="your email" autocomplete="email"></div></div>
+        <div class="f"><label for="e9t">Practice area</label><select id="e9t" required data-label="a practice area" data-topic-target><option value="">Choose a practice area</option><option>Business and commercial</option><option>Property and conveyancing</option><option>Employment</option><option>Wills, estates and probate</option><option>Family law</option><option>Dispute resolution</option><option>Regulatory and compliance</option><option>Intellectual property</option><option>Something else</option></select></div>
+        <div class="f"><label for="e9m">Message</label><textarea id="e9m" rows="4" required data-label="a short message"></textarea></div>
+        <label class="consent"><input type="checkbox" required> I agree that Savvy Tech may use these details to reply to my enquiry.</label>
+        <p class="err" data-err hidden></p><button class="pill" type="submit">Send enquiry</button>
+      </form>
+      <div class="ok" id="ok9" hidden><h3>Enquiry sent</h3><p>Thank you. We will reply within one business day.</p></div>
+    </div>
+    <div id="p9b" role="tabpanel" aria-labelledby="t9b" hidden>
+      <form data-form novalidate data-success="bk9">
+        <div class="f"><label for="b9s">Consultation</label><select id="b9s" required data-label="a consultation"><option value="">Choose a consultation</option><option>Introductory call, 20 minutes, free</option><option>Business and commercial, 45 minutes</option><option>Property, 45 minutes</option><option>Employment, 45 minutes</option><option>Wills, estates and family, 45 minutes</option><option>Disputes, 45 minutes</option></select></div>
+        <div class="f"><label>Available times (AST)</label><div class="kit-slots" data-slots="8"></div></div>
+        <div class="two"><div class="f"><label for="b9n">Full name</label><input id="b9n" required data-label="your name"></div><div class="f"><label for="b9e">Email</label><input id="b9e" type="email" required data-label="your email"></div></div>
+        <p class="err" data-err hidden></p><button class="pill" type="submit">Confirm booking</button>
+      </form>
+      <div class="ok" id="bk9" hidden><h3>Booking confirmed</h3><p data-summary></p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg"><div><a class="logo" href="#top" style="color:#fff"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#C8B4FF"/><path d="M8 19l6-11 6 11M10.5 15h7" stroke="#121212" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>SAVVY TECH</b></span></a><p style="margin-top:14px;max-width:32ch">Legal consultancy for businesses, families and individuals in Grenada.</p></div>
+  <div><h4>Practice areas</h4><ul><li><a href="#solutions">Business</a></li><li><a href="#solutions">Property</a></li><li><a href="#solutions">Employment</a></li><li><a href="#solutions">Family</a></li></ul></div>
+  <div><h4>Resources</h4><ul><li><a href="#resources">Knowledge Hub</a></li><li><a href="#resources">Privacy collection</a></li><li><a href="#why">How we work</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li>[Street address]</li><li>St. George's, Grenada</li><li>+1 (473) 000-0000</li></ul></div></div>
+  <div class="big" aria-hidden="true">Savvy Tech</div>
+  <div class="legal"><span>© 2026 Savvy Tech Consultancy Inc.</span><span><button type="button" data-toast="Demo: links to the Privacy Notice">Privacy Notice</button> · <button type="button" data-cookie-open>Cookie settings</button></span></div>
+</div></footer>
+<div id="cookie" data-key="atlas9-ck" hidden role="dialog" aria-labelledby="ck9"><h3 id="ck9" style="font-size:20px">Cookies</h3><p>Essential cookies keep the site working. Analytics cookies are used only if you agree.</p><div class="r"><button class="pill" type="button" data-ck="all">Accept analytics</button><button class="pill ghost" type="button" data-ck="ess">Essential only</button></div></div>
+<script>
+const AREAS=[
+ {n:"Business and commercial",d:"Company formation, shareholder agreements, commercial contracts and governance.",k:["company","business","shareholder","partner","contract","incorporat","startup","start a","register"],b:"Business and commercial, 45 minutes"},
+ {n:"Property and conveyancing",d:"Buying and selling land and homes, title searches, leases and landholding licences.",k:["land","property","house","home","lease","rent","title","buy","sell","conveyanc","lot"],b:"Property, 45 minutes"},
+ {n:"Employment",d:"Employment contracts, workplace policies, disciplinary matters and terminations.",k:["employ","job","work","dismiss","fired","staff","salary","redundan","contract of employment"],b:"Employment, 45 minutes"},
+ {n:"Wills, estates and probate",d:"Wills, estate planning, and applications for probate and letters of administration.",k:["will","estate","probate","inherit","died","death","passed"],b:"Wills, estates and family, 45 minutes"},
+ {n:"Family law",d:"Separation and divorce, custody and access, maintenance and family agreements.",k:["divorce","separat","custody","child","maintenance","marriage","husband","wife"],b:"Wills, estates and family, 45 minutes"},
+ {n:"Dispute resolution",d:"Negotiation, mediation and support through litigation.",k:["dispute","sue","court","claim","debt","owe","conflict","mediat"],b:"Disputes, 45 minutes"},
+ {n:"Regulatory and compliance",d:"Licensing, regulatory filings, and privacy and data protection obligations.",k:["licen","regulat","complian","privacy","data protection","permit"],b:"Introductory call, 20 minutes, free"},
+ {n:"Intellectual property",d:"Trademarks, copyright and protecting your brand and creative work.",k:["trademark","brand","copyright","logo","patent","name"],b:"Introductory call, 20 minutes, free"}];
+document.getElementById('rail').innerHTML=AREAS.map(a=>`<a class="sol" href="#contact" data-topic="${a.n}"><span class="plus" aria-hidden="true">+</span><small>Savvy Tech</small><h3>${a.n}</h3><p>${a.d}</p></a>`).join('');
+document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>document.getElementById('rail').scrollBy({left:+b.dataset.rail*360,behavior:'smooth'})));
+const T=[['t9a','p9a'],['t9b','p9b']];const show=t=>T.forEach(([x,p])=>{document.getElementById(x).setAttribute('aria-selected',x===t);document.getElementById(p).hidden=x!==t});T.forEach(([t])=>document.getElementById(t).addEventListener('click',()=>show(t)));
+document.addEventListener('click',e=>{if(e.target.closest('[data-topic]'))show('t9a');if(e.target.closest('[data-open-book]'))show('t9b')});
+const q=document.getElementById('q'),m=document.getElementById('match');
+function find(){const s=q.value.toLowerCase().trim();if(!s){q.focus();return}let best=null,score=0;AREAS.forEach(a=>{const sc=a.k.filter(k=>s.includes(k)).length;if(sc>score){score=sc;best=a}});
+ m.hidden=false;if(!best){m.innerHTML=`<small>No direct match</small><h3>Start with a free introductory call</h3><p>Tell us a little more and an advisor will point you to the right practice area.</p><div class="r"><a class="pill" href="#contact" id="mb">Book the free call</a></div>`;document.getElementById('mb').onclick=()=>pick("Introductory call, 20 minutes, free");return}
+ m.innerHTML=`<small>Suggested practice area</small><h3>${best.n}</h3><p>${best.d}</p><div class="r"><a class="pill" href="#contact" id="mb">Book this consultation</a><a class="pill ghost" href="#contact" id="me">Send an enquiry</a></div><p style="margin-top:12px;font-size:12.5px">General guidance only, not legal advice. Your text is not stored.</p>`;
+ document.getElementById('mb').onclick=()=>pick(best.b);document.getElementById('me').onclick=()=>{show('t9a');document.getElementById('e9t').value=best.n}}
+function pick(v){show('t9b');document.getElementById('b9s').value=v}
+document.getElementById('finder').addEventListener('submit',e=>{e.preventDefault();find()});
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.ex;find()}));
+</script>
+<script>
+/* Shared demo behaviour: forms, booking slots, hub filters, menu, cookie banner, toasts */
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let tEl=$('#toast'); if(!tEl){tEl=document.createElement('div');tEl.id='toast';tEl.className='kit-toast';tEl.hidden=true;document.body.appendChild(tEl);}
+let tt; window.kitToast=m=>{tEl.textContent=m;tEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>tEl.hidden=true,2800)};
+const okEmail=v=>/^\S+@\S+\.\S+$/.test((v||'').trim());
+
+/* booking slots */
+const D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+$$('[data-slots]').forEach(box=>{const n=+box.dataset.slots||8;const d=new Date(),out=[];const T=["9:30 am","11:00 am","2:00 pm","3:30 pm"];
+ while(out.length<n){d.setDate(d.getDate()+1);if(d.getDay()%6===0)continue;T.forEach((t,i)=>{if((d.getDate()+i)%3!==0&&out.length<n)out.push([`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`,t])})}
+ box.innerHTML=out.map(o=>`<button type="button" class="kit-slot" aria-pressed="false" data-v="${o[0]}, ${o[1]}"><b>${o[1]}</b><small>${o[0]}</small></button>`).join('');
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',box).forEach(x=>x.setAttribute('aria-pressed',x===b));box.dataset.picked=b.dataset.v;});
+});
+
+/* forms */
+$$('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();let m='';
+ for(const el of $$('[required]',f)){const lab=el.dataset.label||'this field';
+  if(el.type==='checkbox'){if(!el.checked){m=el.dataset.msg||'Tick the consent box so we can reply.';break}}
+  else if(!el.value.trim()){m=`Enter ${lab}.`;if(el.tagName==='SELECT')m=`Choose ${lab}.`;break}
+  else if(el.type==='email'&&!okEmail(el.value)){m='Enter an email address like name@example.com.';break}}
+ const sl=$('[data-slots]',f);if(!m&&sl&&!sl.dataset.picked)m='Choose a time.';
+ const err=$('[data-err]',f);if(err){err.textContent=m;err.hidden=!m}
+ if(m)return;
+ const ok=f.dataset.success&&document.getElementById(f.dataset.success);
+ if(ok){const sum=$('[data-summary]',ok);if(sum&&sl){const sel=$('select',f);sum.textContent=`${sel?sel.value+', ':''}${sl.dataset.picked}. Microsoft Bookings would send your confirmation and a reminder.`}f.hidden=true;ok.hidden=false}
+ else kitToast(f.dataset.toast||'Sent. In the live site this goes to Savvy Tech’s Microsoft 365 enquiries mailbox.');
+}));
+
+/* topic links prefill the enquiry form */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-topic]');if(t){const sel=$('select[data-topic-target]');if(sel){const o=[...sel.options].find(o=>o.text===t.dataset.topic);sel.value=o?o.text:sel.options[sel.options.length-1].text}}
+ const c=e.target.closest('[data-copy]');if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>kitToast('Copied'),()=>kitToast('Select the text to copy it'))}
+ const x=e.target.closest('[data-toast]');if(x){e.preventDefault();kitToast(x.dataset.toast)}
+ const mt=e.target.closest('[data-menu-toggle]');if(mt){const n=document.getElementById(mt.dataset.menuToggle);if(n){const o=n.classList.toggle('open');mt.setAttribute('aria-expanded',o)}}
+ const na=e.target.closest('nav a');if(na){$$('nav.open').forEach(n=>n.classList.remove('open'))}
+});
+
+/* hub filters */
+$$('[data-hub]').forEach(h=>{const btns=$$('[data-filter]',h);const items=$$('[data-cat]',h);
+ btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.filter;items.forEach(i=>i.hidden=!(f==='all'||i.dataset.cat===f))}));});
+
+/* simple slider */
+$$('[data-slider]').forEach(s=>{const slides=$$('[data-slide]',s);const dots=$$('[data-dot]',s);let i=0,timer;
+ const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((x,k)=>x.classList.toggle('on',k===i));dots.forEach((x,k)=>x.setAttribute('aria-current',k===i))};
+ $$('[data-prev]',s).forEach(b=>b.addEventListener('click',()=>{go(i-1);reset()}));$$('[data-next]',s).forEach(b=>b.addEventListener('click',()=>{go(i+1);reset()}));
+ dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);reset()}));
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;const reset=()=>{clearInterval(timer);if(!still)timer=setInterval(()=>go(i+1),6000)};go(0);reset();});
+
+/* cookie banner */
+const ck=$('#cookie');if(ck){const key=ck.dataset.key||'atlas-ck';let v=null;try{v=localStorage.getItem(key)}catch(e){}if(!v)ck.hidden=false;
+ ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem(key,b.dataset.ck)}catch(e){}ck.hidden=true;kitToast(b.dataset.ck==='all'?'Analytics cookies accepted':'Essential cookies only')});
+ $$('[data-cookie-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();ck.hidden=false}));}
+})();
+
+</script>
+</body>
+</html>
