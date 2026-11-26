@@ -562,6 +562,24 @@ html{background:#000}
 .spon-body h3{font-size:clamp(22px,2.8vw,30px);font-weight:600;line-height:1.15;letter-spacing:-.015em;margin-top:8px;text-wrap:balance}
 .spon-school{font-size:17px;color:#a1a1a6;margin-top:10px}
 @media (max-width:560px){.spon{padding:80px 0}.spon-card{flex-direction:column;text-align:center;gap:18px}}
+
+/* Home: templates promo */
+.hp-tpl{background:#000;color:#f5f5f7;text-align:center;padding:96px 0 0;overflow:hidden;margin-bottom:12px}
+.hp-tpl .kick{font-size:17px;font-weight:600;color:#ff9f0a}
+.hp-tpl h2{font-size:clamp(40px,6vw,64px);line-height:1.06;font-weight:700;letter-spacing:-.025em;margin-top:8px}
+.hp-tpl h2 span{background:linear-gradient(90deg,#2997ff,#a259ff 50%,#ff4f8b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hp-tpl p{font-size:clamp(19px,2.2vw,22px);color:#a1a1a6;max-width:36ch;margin:16px auto 0;line-height:1.35}
+.hp-tpl .btns{margin-top:26px}
+.hp-tpl .btn-line{color:#2997ff;border-color:#2997ff}.hp-tpl .btn-line:hover{background:#2997ff;color:#000}
+.hp-strip{display:flex;gap:18px;justify-content:center;align-items:flex-end;margin-top:56px;height:280px}
+.hp-strip a{flex:none;width:300px;height:240px;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.5);transition:transform .3s}
+.hp-strip a:hover{transform:translateY(-8px)}
+.hp-strip a:nth-child(2),.hp-strip a:nth-child(4){height:262px}
+.hp-strip a:nth-child(3){width:340px;height:280px}
+.hp-strip img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+@media (max-width:1100px){.hp-strip a:nth-child(1),.hp-strip a:nth-child(5){display:none}}
+@media (max-width:760px){.hp-strip{height:220px}.hp-strip a{width:220px;height:180px}.hp-strip a:nth-child(2),.hp-strip a:nth-child(4){height:200px}.hp-strip a:nth-child(3){width:250px;height:220px}}
+@media (max-width:540px){.hp-strip a:nth-child(2),.hp-strip a:nth-child(4){display:none}.hp-strip a:nth-child(3){width:86%}}
 </style>
 <style id="apple-layer">
 /* ===== Apple.com design language ===== */
@@ -876,6 +894,7 @@ html{scroll-padding-top:100px}
       <li><a href="graphic-design.html">Graphic design</a></li>
       <li><a href="services.html">Services</a></li>
       <li><a href="plans.html">Plans</a></li>
+      <li><a href="templates.html">Templates</a></li>
       <li><a href="partners.html">Partners</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -965,6 +984,25 @@ html{scroll-padding-top:100px}
     </div>
   </section>
 </div>
+
+<section class="hp-tpl" id="templates" aria-label="Website templates">
+  <div class="wrap">
+    <p class="kick">New</p>
+    <h2>Templates.<br><span>Pick a look. We make it yours.</span></h2>
+    <p>29 ready-made website designs for boutiques, rentals, tours, taxis and professional firms.</p>
+    <div class="btns">
+      <a class="btn btn-fill" href="templates.html">Browse templates</a>
+      <a class="btn btn-line" href="plans.html#pricing">See the plans</a>
+    </div>
+    <div class="hp-strip">
+      <a href="templates.html#gallery" aria-label="Lagoon template"><img src="templates/shots/ezee-signature.webp" alt="" loading="lazy"></a>
+      <a href="templates.html#gallery" aria-label="Atelier template"><img src="templates/shots/atelier.webp" alt="" loading="lazy"></a>
+      <a href="templates.html#gallery" aria-label="Cinema template"><img src="templates/shots/cinema.webp" alt="" loading="lazy"></a>
+      <a href="templates.html#gallery" aria-label="Counsel template"><img src="templates/shots/counsel.webp" alt="" loading="lazy"></a>
+      <a href="templates.html#gallery" aria-label="Midnight template"><img src="templates/shots/midnight.webp" alt="" loading="lazy"></a>
+    </div>
+  </div>
+</section>
 
 <section class="tiles" aria-label="Graphic design">
 <article class="tile full dark" id="graphic">
@@ -1074,7 +1112,7 @@ html{scroll-padding-top:100px}
     <div class="foot-cols">
       <div class="foot-logo"></div>
       <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="web-design.html">Web design</a></li><li><a href="graphic-design.html">Graphic design</a></li></ul></div>
-      <div><h4>Services</h4><ul><li><a href="services.html">All services</a></li><li><a href="plans.html">Website plans</a></li><li><a href="plans.html#pricing">Pricing</a></li><li><a href="plans.html#faq">Questions</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">All services</a></li><li><a href="plans.html">Website plans</a></li><li><a href="templates.html">Templates</a></li><li><a href="plans.html#pricing">Pricing</a></li><li><a href="plans.html#faq">Questions</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="partners.html">Partners</a></li><li><a href="partners.html#sponsorship">Sponsorship</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:ghosten@savvytechllc.net">Email</a></li><li><a href="https://wa.me/14734198308" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="contact.html">Contact page</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/savvy_tech_gnd/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/greg-hosten-3477531a5/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/afgraphicsdesigns/" target="_blank" rel="noopener">AF Graphics Designs</a></li></ul></div>
