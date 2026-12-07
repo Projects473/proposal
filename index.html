@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ax">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -147,10 +147,11 @@
   .shot{width:100%;height:100%;background-size:cover;background-position:center top;background-repeat:no-repeat}
   .frame .shot{height:calc(100% - 22px)}
   .shot-gnab{background-image:url(assets/media/6fbea33af87e.jpg)}
-  .shot-gmdc{background-image:url(assets/media/5cbb216ea333.jpg)}
+  .shot-gmdc{background-image:url(assets/media/gmdc-2026.jpg)}
   .shot-pure-grenada{background-image:url(assets/media/1f27e0cf4f47.jpg)}
   .shot-maquillage-beauty{background-image:url(assets/media/61eca125e115.jpg)}
   .shot-kingj-taxi-tours{background-image:url(assets/media/a93332dca4aa.jpg)}
+  .shot-wjr-transport{background-image:url(assets/media/wjr-transport.jpg)}
   .frame .fc{height:calc(100% - 22px);display:grid;place-items:center;background:var(--art,linear-gradient(160deg,#fff,#e8e8ed));color:var(--ink-3);font-size:13px;letter-spacing:0}
   .poster{display:flex;gap:18px;align-items:flex-end;justify-content:center}
   .poster img{display:block;width:clamp(110px,19vw,250px);height:auto;border-radius:10px 10px 0 0;box-shadow:0 20px 50px rgba(0,0,0,.45);cursor:zoom-in}
@@ -249,6 +250,7 @@
   .cap .status.ongoing{background:rgba(48,209,88,.24);color:#6ee787}
   .cap .status.dev{background:rgba(41,151,255,.24);color:#7cc0ff}
   .cap .status.archived{background:rgba(255,69,58,.26);color:#ff8880}
+  .cap .status.completed{background:rgba(191,90,242,.26);color:#d9a6ff}
   .lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 64px 24px}
   .lightbox.open{display:flex}
   .lightbox img{max-width:100%;max-height:calc(100vh - 140px);border-radius:8px;object-fit:contain}
@@ -261,6 +263,7 @@
   .status.ongoing{background:rgba(40,200,64,.16);color:#1a7f2e}
   .status.archived{background:rgba(227,32,42,.12);color:#c81d26}
   .status.dev{background:rgba(0,113,227,.14);color:#0066cc}
+  .status.completed{background:rgba(175,82,222,.14);color:#8e3cc0}
   .tile.dark .status.dev{background:rgba(41,151,255,.2);color:#5aacff}
   .tile .status{margin-left:10px;font-size:12px;padding:4px 11px}
   .tile.dark .status.ongoing{background:rgba(48,209,88,.2);color:#4ee06a}
@@ -881,172 +884,518 @@ html{scroll-padding-top:100px}
 .sp .plan-custom .price{margin-bottom:6px}
 
 </style>
+<style id="ax-style">
+/* Homepage layout modelled on apple.com: 44px global nav, stacked full-width heroes,
+   2-up promo tiles, a peeking media gallery with dots, and a directory footer. */
+html.ax{background:#fff;scroll-padding-top:44px}
+html.ax body{background:#fff;color:#1d1d1f;margin:0}
+.ax-nav,.ax-main,.ax-foot{font-family:"SF Pro Text","SF Pro Icons",var(--font);-webkit-font-smoothing:antialiased}
+.ax-h,.ax-gal h2{font-family:"SF Pro Display","SF Pro Icons",var(--font)}
+.ax-main a,.ax-nav a,.ax-foot a{text-decoration:none}
+
+/* ---------- Global nav ---------- */
+.ax-nav{position:sticky;top:0;z-index:9999;height:44px;background:rgba(0,0,0,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.ax-nav-in{max-width:1024px;height:44px;margin:0 auto;padding:0 22px;box-sizing:border-box}
+.ax-nav-list{list-style:none;margin:0 -8px;padding:0;height:44px;display:flex;align-items:center;justify-content:space-between}
+.ax-nav-list li{display:flex;align-items:center;height:44px}
+.ax-nav-list a.ax-l{display:block;padding:0 8px;font-size:12px;line-height:44px;letter-spacing:-.01em;color:rgba(255,255,255,.8);white-space:nowrap;transition:color .32s cubic-bezier(.4,0,.6,1)}
+.ax-nav-list a.ax-l:hover{color:#fff}
+.ax-logo{display:flex;align-items:center;height:44px;padding:0 8px}
+.ax-logo{color:#fff}
+.ax-logo svg{width:84px;height:25px;display:block}
+.ax-ico{position:relative;background:none;border:0;padding:0 8px;height:44px;display:flex;align-items:center;cursor:pointer;color:rgba(255,255,255,.8)}
+.ax-ico:hover{color:#fff}
+.ax-ico svg{width:15px;height:44px;display:block}
+.ax-ico .badge{position:absolute;top:9px;right:0;min-width:14px;height:14px;border-radius:7px;background:#0071e3;color:#fff;font-size:9px;font-weight:600;display:grid;place-items:center;padding:0 3px}
+.ax-menu{display:none}
+.ax-drop{display:none}
+@media (max-width:833px){
+  .ax-nav-in{padding:0 16px}
+  .ax-nav-list{margin:0 -8px;justify-content:flex-start}
+  .ax-nav-list li.ax-link{display:none}
+  .ax-nav-list li.ax-brand{margin-right:auto}
+  .ax-menu{display:flex;width:44px;justify-content:center}
+  .ax-menu span{position:absolute;width:16px;height:1.2px;background:currentColor;border-radius:1px;transition:transform .3s ease}
+  .ax-menu span:first-child{transform:translateY(-3.5px)}
+  .ax-menu span:last-child{transform:translateY(3.5px)}
+  .ax-nav.open .ax-menu span:first-child{transform:rotate(45deg)}
+  .ax-nav.open .ax-menu span:last-child{transform:rotate(-45deg)}
+  .ax-nav.open{background:#000}
+  .ax-drop{display:block;position:fixed;top:44px;left:0;right:0;height:calc(100vh - 44px);height:calc(100dvh - 44px);overflow:auto;background:#000;padding:24px 48px 48px;box-sizing:border-box;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+  .ax-nav.open .ax-drop{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+  .ax-drop ul{list-style:none;margin:0;padding:0}
+  .ax-drop a{display:block;padding:6px 0;font-size:28px;line-height:1.14;font-weight:600;letter-spacing:.007em;color:#e8e8ed}
+  .ax-drop a:hover{color:#fff}
+  .ax-drop .ax-drop-sub{margin-top:28px;font-size:12px;color:#86868b}
+  .ax-drop .ax-drop-sub a{display:inline;font-size:12px;font-weight:400;color:#2997ff;padding:0}
+}
+body.ax-lock{overflow:hidden}
+
+/* ---------- Buttons ---------- */
+.ax-cta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin-top:17px}
+.ax-btn{display:inline-block;box-sizing:border-box;min-width:28px;padding:11px 21px;border:1px solid #0071e3;border-radius:980px;background:#0071e3;color:#fff;font-size:17px;line-height:1.17648;font-weight:400;letter-spacing:-.022em;text-align:center;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.ax-btn:hover{background:#0077ed;border-color:#0077ed;color:#fff}
+.ax-btn.o{background:transparent;color:#0066cc;border-color:#0071e3}
+.ax-btn.o:hover{background:#0071e3;color:#fff}
+.dark .ax-btn.o{color:#2997ff;border-color:#2997ff}
+.dark .ax-btn.o:hover{background:#2997ff;color:#000}
+.ax-tile .ax-cta{gap:14px;margin-top:13px}
+.ax-tile .ax-btn{font-size:14px;line-height:1.28577;letter-spacing:-.016em;padding:8px 15px}
+
+/* ---------- Heroes ---------- */
+.ax-main{background:#fff;display:block}
+.ax-hero{position:relative;height:692px;margin:0 0 12px;overflow:hidden;text-align:center;background:#f5f5f7;color:#1d1d1f}
+.ax-hero.white{background:#fff}
+.ax-hero.dark{background:#000;color:#f5f5f7}
+.ax-copy{position:relative;z-index:3;padding:52px 22px 0}
+.ax-h{margin:0;font-size:56px;line-height:1.07143;font-weight:600;letter-spacing:-.005em}
+.ax-s{margin:6px 0 0;font-size:28px;line-height:1.14286;font-weight:400;letter-spacing:.007em}
+.ax-s sup,.ax-tile .ax-s sup{font-size:.55em;vertical-align:super;line-height:0}
+.ax-s sup a{color:inherit}
+.ax-hit{position:absolute;inset:0;z-index:2}
+
+/* Hero 1: laptop and phone */
+.ax-devices{position:absolute;left:50%;bottom:0;width:820px;height:430px;transform:translateX(-50%);z-index:1}
+.ax-mac{position:absolute;left:40px;bottom:34px;width:640px}
+.ax-mac-screen{background:#0d0d0f;border-radius:20px 20px 0 0;padding:14px 14px 18px;box-shadow:inset 0 0 0 2px #2c2c2e,0 30px 60px -30px rgba(0,0,0,.45)}
+.ax-mac-screen img{display:block;width:100%;aspect-ratio:1280/628;object-fit:cover;object-position:top;border-radius:3px}
+.ax-mac-base{position:relative;height:16px;margin:0 -46px;border-radius:2px 2px 14px 14px;background:linear-gradient(#e3e4e6,#c9cacd 55%,#9fa1a5)}
+.ax-mac-base:before{content:"";position:absolute;left:50%;top:0;width:110px;height:7px;transform:translateX(-50%);border-radius:0 0 9px 9px;background:linear-gradient(#b7b9bc,#d4d5d7)}
+.ax-phone{position:absolute;right:56px;bottom:22px;width:176px;aspect-ratio:9/19;border-radius:34px;background:#1d1d1f;padding:7px;box-sizing:border-box;box-shadow:inset 0 0 0 1.5px #48484a,0 34px 50px -24px rgba(0,0,0,.55)}
+.ax-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:27px}
+.ax-phone:after{content:"";position:absolute;top:15px;left:50%;width:50px;height:15px;transform:translateX(-50%);border-radius:10px;background:#000}
+
+/* Hero 2: full-bleed video with copy at the bottom */
+.ax-hero.media{color:#fff;background:#000}
+.ax-hero.media video,.ax-hero.media .ax-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ax-hero.media .ax-poster{background-size:cover;background-position:center}
+.ax-hero.media:after{content:"";position:absolute;inset:auto 0 0;height:66%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.85));z-index:1;pointer-events:none}
+.ax-hero.media .ax-copy{position:absolute;left:0;right:0;bottom:62px;padding-top:0}
+.ax-play{position:absolute;right:24px;bottom:24px;z-index:4;width:36px;height:36px;border:0;border-radius:50%;background:rgba(232,232,237,.24);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.ax-play:hover{background:rgba(232,232,237,.34)}
+.ax-play svg{width:14px;height:14px}
+
+/* Hero 3: template fan on the left, copy on the right */
+.ax-hero.split{display:flex;align-items:center;justify-content:flex-end;text-align:center}
+.ax-hero.split .ax-copy{width:44%;padding:0 4% 0 0;box-sizing:border-box}
+.ax-fan{position:absolute;left:calc(50% - 560px);top:50%;width:620px;height:520px;transform:translateY(-50%)}
+.ax-fan .card{position:absolute;left:150px;top:60px;width:330px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#fff;transform-origin:20% 115%;box-shadow:0 24px 50px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05)}
+.ax-fan .card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ax-fan .c1{transform:rotate(-34deg)}
+.ax-fan .c2{transform:rotate(-23deg)}
+.ax-fan .c3{transform:rotate(-12deg)}
+.ax-fan .c4{transform:rotate(-1deg)}
+.ax-tab{position:absolute;left:50px;bottom:6px;width:440px;aspect-ratio:4/3;border-radius:26px;background:#1d1d1f;padding:12px;box-sizing:border-box;box-shadow:inset 0 0 0 1.5px #3a3a3c,0 40px 60px -26px rgba(0,0,0,.5)}
+.ax-tab img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:15px}
+
+/* ---------- Promo tiles ---------- */
+.ax-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px;margin:0 0 12px}
+.ax-tile{position:relative;height:580px;overflow:hidden;text-align:center;background:#f5f5f7;color:#1d1d1f}
+.ax-tile.dark{background:#000;color:#f5f5f7}
+.ax-tile.white{background:#fff}
+.ax-tile.blue{background:linear-gradient(180deg,#bfe3f7,#e8f5fc);color:#1d1d1f}
+.ax-tile .ax-copy{padding-top:50px}
+.ax-tile .ax-h{font-size:40px;line-height:1.1;letter-spacing:0}
+.ax-tile .ax-s{font-size:21px;line-height:1.19048;letter-spacing:.011em;margin-top:6px}
+.ax-tile .ax-art{position:absolute;left:0;right:0;bottom:0;top:220px;z-index:1;display:flex;align-items:center;justify-content:center}
+.ax-tile .ax-art.lb{z-index:3;pointer-events:none}
+.ax-art.lb img{pointer-events:auto}
+.ax-tile.bottom .ax-copy{position:absolute;left:0;right:0;bottom:46px;padding-top:0}
+.ax-tile.bottom .ax-art{top:0;bottom:180px}
+
+/* tile art */
+.ax-posters{display:flex;align-items:flex-end;justify-content:center;gap:14px;height:290px;padding:0 20px}
+.ax-posters img{display:block;width:170px;height:auto;border-radius:8px;box-shadow:0 18px 40px -16px rgba(0,0,0,.4);cursor:zoom-in;position:relative;z-index:3}
+.ax-posters img.t{width:150px}
+.ax-posters img.w{width:210px}
+.ax-builder{width:340px;background:#1c1c1e;border-radius:18px;padding:18px 20px;text-align:left;font-size:14px;color:#f5f5f7;box-shadow:0 30px 60px -30px rgba(41,151,255,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
+.ax-builder .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.ax-builder .row:last-of-type{border-bottom:0}
+.ax-builder .box{width:18px;height:18px;border-radius:5px;border:1.5px solid #6e6e73;flex:none}
+.ax-builder .on .box{background:#0071e3;border-color:#0071e3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ax-builder .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#a1a1a6}
+.ax-builder .tot b{font-size:24px;font-weight:600;color:#fff;letter-spacing:-.01em}
+.ax-icons{display:grid;grid-template-columns:repeat(3,92px);gap:22px}
+.ax-icons span{display:grid;place-items:center;width:92px;height:92px;border-radius:24px;background:#fff;box-shadow:0 10px 30px -14px rgba(0,0,0,.25)}
+.ax-icons svg{width:40px;height:40px;fill:none;stroke:#0071e3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ax-markbig{width:200px;height:200px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(255,255,255,.25)}
+.ax-markbig svg{display:block;width:100%;height:100%}
+.ax-tile.about .ax-art{bottom:70px}
+.ax-years{position:absolute;bottom:40px;left:0;right:0;font-size:17px;color:#86868b}
+.ax-medal svg{width:230px;height:230px;fill:none;stroke:url(#axGold);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.ax-chat{display:flex;flex-direction:column;gap:10px;width:330px}
+.ax-chat p{margin:0;max-width:80%;padding:10px 14px;border-radius:20px;font-size:15px;line-height:1.3;text-align:left}
+.ax-chat .me{align-self:flex-end;background:#0071e3;color:#fff;border-bottom-right-radius:6px}
+.ax-chat .them{align-self:flex-start;background:#e9e9eb;color:#1d1d1f;border-bottom-left-radius:6px}
+.ax-tile.dark .ax-chat .them{background:#2c2c2e;color:#f5f5f7}
+
+/* ---------- Gallery ---------- */
+.ax-gal{background:#f5f5f7;padding:55px 0 0;overflow:hidden}
+.ax-gal h2{margin:0 0 30px;padding:0 22px;text-align:center;font-size:48px;line-height:1.08349;font-weight:600;letter-spacing:-.003em;color:#1d1d1f}
+.ax-track{display:flex;gap:13px;transition:transform 1s cubic-bezier(.65,0,.35,1);will-change:transform}
+.ax-slide{position:relative;flex:0 0 var(--sw);aspect-ratio:16/9;overflow:hidden;background:#000;color:#fff}
+.ax-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ax-slide:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.ax-slide .badge{position:absolute;top:30px;right:34px;z-index:2;font-size:21px;font-weight:600;letter-spacing:.01em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ax-cap{position:absolute;left:48px;right:48px;bottom:40px;z-index:2;display:flex;align-items:center;gap:18px;text-align:left;opacity:0;transform:translateY(10px);transition:opacity .5s .3s,transform .5s .3s}
+.ax-slide.on .ax-cap{opacity:1;transform:none}
+.ax-pill{flex:none;display:inline-block;padding:11px 22px;border-radius:980px;background:#fff;color:#1d1d1f;font-size:17px;line-height:1.17648;letter-spacing:-.022em}
+.ax-pill:hover{background:#f5f5f7}
+.ax-cap p{margin:0;font-size:21px;line-height:1.19;letter-spacing:.011em;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.ax-cap p b{font-weight:600}
+.ax-row{display:flex;gap:13px;margin-top:13px;transition:transform 1s cubic-bezier(.65,0,.35,1)}
+.ax-card{position:relative;flex:0 0 var(--cw);aspect-ratio:16/9;overflow:hidden;background:#d2d2d7;color:#fff}
+.ax-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ax-card:after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
+.ax-card .badge{position:absolute;top:16px;right:16px;z-index:2;font-size:17px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ax-card .t{position:absolute;left:18px;bottom:22px;z-index:2;font-size:17px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.ax-card .ax-pill{position:absolute;right:16px;bottom:14px;z-index:2;padding:8px 16px;font-size:14px;line-height:1.28577}
+.ax-dots{display:flex;justify-content:center;align-items:center;position:relative;max-width:1260px;margin:0 auto;padding:22px 22px 34px}
+.ax-dots ol{list-style:none;margin:0;padding:0 14px;height:36px;display:flex;align-items:center;gap:0}
+.ax-dots li button{display:block;width:24px;height:36px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.ax-dots li button:before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:4px;background:rgba(0,0,0,.42);transition:width .3s,margin .3s,background .3s}
+.ax-dots li button:hover:before{background:rgba(0,0,0,.64)}
+.ax-dots li button[aria-selected="true"]{width:48px}
+.ax-dots li button[aria-selected="true"]:before{width:32px;margin-left:-16px;background:#1d1d1f}
+.ax-dots li.ax-wide button{width:40px}
+.ax-dots .ax-pp{position:absolute;right:22px;top:50%;margin-top:-17px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(210,210,215,.64);color:rgba(0,0,0,.56);display:grid;place-items:center;cursor:pointer}
+.ax-dots .ax-pp:hover{background:rgba(223,223,227,.7);color:rgba(0,0,0,.64)}
+.ax-dots .ax-pp svg{width:12px;height:12px}
+
+/* ---------- Medium screens ---------- */
+@media (max-width:1068px){
+  .ax-hero{height:650px}
+  .ax-h{font-size:48px;line-height:1.08349}
+  .ax-s{font-size:24px;line-height:1.16667}
+  .ax-tile{height:500px}
+  .ax-tile .ax-h{font-size:32px;line-height:1.125}
+  .ax-tile .ax-s{font-size:19px;line-height:1.21053}
+  .ax-tile .ax-art{top:190px}
+  .ax-devices{transform:translateX(-50%) scale(.86);transform-origin:50% 100%}
+  .ax-fan{left:-30px;transform:translateY(-50%) scale(.82);transform-origin:0 50%}
+  .ax-posters{transform:scale(.56);transform-origin:50% 100%}
+  .ax-builder{transform:scale(.88)}
+}
+/* ---------- Small screens ---------- */
+@media (max-width:734px){
+  .ax-hero{height:auto;min-height:500px;padding-bottom:0}
+  .ax-copy{padding-top:44px}
+  .ax-h{font-size:32px;line-height:1.125}
+  .ax-s{font-size:19px;line-height:1.21053}
+  .ax-cta{gap:14px;margin-top:15px}
+  .ax-btn{font-size:14px;line-height:1.28577;letter-spacing:-.016em;padding:8px 15px}
+  .ax-hero .ax-devices{position:relative;left:auto;bottom:auto;width:100%;height:300px;margin-top:28px;transform:none}
+  .ax-mac{left:7%;width:68%;bottom:22px}
+  .ax-mac-screen{padding:8px 8px 10px;border-radius:12px 12px 0 0}
+  .ax-mac-base{height:9px;margin:0 -24px}
+  .ax-mac-base:before{width:60px;height:4px}
+  .ax-phone{right:6%;width:104px;border-radius:21px;padding:4px;bottom:12px}
+  .ax-phone img{border-radius:17px}
+  .ax-phone:after{top:9px;width:30px;height:9px}
+  .ax-hero.media .ax-copy{bottom:44px}
+  .ax-hero.media:after{height:80%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7) 40%,rgba(0,0,0,.88))}
+  .ax-hero.split{flex-direction:column;justify-content:flex-start}
+  .ax-hero.split .ax-copy{width:auto;padding:44px 22px 0;order:1}
+  .ax-fan{position:relative;left:auto;top:auto;order:2;flex:none;width:340px;height:300px;margin:18px auto 0;transform:none}
+  .ax-fan .card{left:120px;top:44px;width:176px}
+  .ax-tab{left:50px;bottom:4px;width:240px;border-radius:16px;padding:7px}
+  .ax-tab img{border-radius:10px}
+  .ax-grid{grid-template-columns:minmax(0,1fr);padding:0;gap:12px}
+  .ax-tile{height:500px}
+  .ax-tile .ax-copy{padding-top:44px}
+  .ax-tile .ax-h{font-size:28px;line-height:1.14286}
+  .ax-tile .ax-s{font-size:17px;line-height:1.23536}
+  .ax-tile .ax-art{top:200px}
+  .ax-posters{transform:scale(.6);transform-origin:50% 100%}
+  .ax-builder{transform:scale(.86)}
+  .ax-icons{grid-template-columns:repeat(3,76px);gap:16px}
+  .ax-icons span{width:76px;height:76px;border-radius:20px}
+  .ax-icons svg{width:34px;height:34px}
+  .ax-markbig{width:160px;height:160px;border-radius:36px}
+  .ax-gal{padding-top:44px}
+  .ax-gal h2{font-size:32px;line-height:1.125;margin-bottom:22px}
+  .ax-cap{left:20px;right:20px;bottom:18px;gap:12px;flex-wrap:wrap}
+  .ax-cap p{font-size:14px}
+  .ax-pill{font-size:14px;padding:8px 16px;line-height:1.28577}
+  .ax-slide .badge{top:14px;right:16px;font-size:14px}
+  .ax-slide{aspect-ratio:4/5}
+  .ax-card .t{font-size:14px;left:14px;bottom:18px}
+}
+@media (prefers-reduced-motion:reduce){.ax-track,.ax-row,.ax-cap,.ax-drop{transition:none!important}}
+/* video hero fills the first screen, no white gap under it */
+.ax-hero.media{height:calc(100vh - 44px);height:calc(100svh - 44px);min-height:560px;max-height:1100px;margin-bottom:0}
+@media (max-width:734px){.ax-hero.media{min-height:520px}}
+
+</style>
+
+<style id="st-foot-style">
+/* Savvy Tech footer: its own look, dark with the brand gradient, big call to action and oversized wordmark */
+.st-foot{position:relative;background:#050506;color:#a1a1a6;font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+.st-foot a{text-decoration:none;color:inherit}
+.st-line{height:2px;background:linear-gradient(90deg,#0071e3,#bf5af2 50%,#30d1a0)}
+.st-foot:before{content:"";position:absolute;left:50%;top:-220px;width:1100px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,113,227,.22),rgba(191,90,242,.10) 55%,transparent);pointer-events:none}
+.st-in{position:relative;max-width:1120px;margin:0 auto;padding:0 28px}
+.st-cta{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:end;padding:88px 0 64px;border-bottom:1px solid rgba(255,255,255,.1)}
+.st-kick{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px 6px 10px;border:1px solid rgba(255,255,255,.14);border-radius:980px;font-size:13px;color:#e8e8ed}
+.st-dot{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 0 4px rgba(48,209,88,.18)}
+.st-cta h2{margin:0;font-size:clamp(38px,5.4vw,64px);line-height:1.04;font-weight:700;letter-spacing:-.025em;color:#f5f5f7}
+.st-cta h2 span{background:linear-gradient(90deg,#2997ff,#bf5af2 60%,#ff6fae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-lede{margin:18px 0 0;max-width:30em;font-size:19px;line-height:1.42;color:#a1a1a6}
+.st-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.st-b{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 24px;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:-.01em;transition:transform .2s,background .2s,border-color .2s,color .2s}
+.st-b svg{width:20px;height:20px}
+.st-b.solid{background:#f5f5f7;color:#050506}
+.st-b.solid:hover{background:#fff;transform:translateY(-2px)}
+.st-b.line{border:1px solid rgba(255,255,255,.22);color:#f5f5f7}
+.st-b.line:hover{border-color:#fff;transform:translateY(-2px)}
+.st-contact{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.st-contact li{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.st-contact span{font-size:12px;letter-spacing:.02em;color:#86868b}
+.st-contact a,.st-contact b{font-size:17px;font-weight:500;color:#f5f5f7;overflow-wrap:anywhere}
+.st-contact a:hover{color:#2997ff}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;padding:52px 0 40px}
+.st-logo{display:inline-block;color:#fff}
+.st-logo svg{display:block;width:150px;height:45px}
+.st-brand p{margin:16px 0 22px;font-size:15px;color:#a1a1a6}
+.st-social{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.st-social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);color:#e8e8ed;transition:background .2s,color .2s,border-color .2s}
+.st-social a:hover{background:#f5f5f7;color:#050506;border-color:#f5f5f7}
+.st-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.st-social a.st-tag{width:auto;padding:0 16px;border-radius:980px;font-size:13px}
+.st-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.st-cols h3{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#f5f5f7}
+.st-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.st-cols a{font-size:15px;color:#a1a1a6;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .2s,background-size .3s}
+.st-cols a:hover{color:#f5f5f7;background-size:100% 1px}
+.st-notes{margin:0 0 8px;border-top:1px solid rgba(255,255,255,.1);padding:18px 0 6px}
+.st-notes summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#e8e8ed}
+.st-notes summary::-webkit-details-marker{display:none}
+.st-notes summary:after{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.2);font-size:13px;line-height:1}
+.st-notes[open] summary:after{content:"\2212"}
+.st-notes ol{margin:14px 0 4px;padding-left:18px;max-width:900px;font-size:12px;line-height:1.55;color:#86868b}
+.st-notes li{margin-bottom:6px}
+.st-notes a{color:#e8e8ed;text-decoration:underline}
+.st-giant{position:relative;height:clamp(48px,10.6vw,152px);overflow:hidden;margin-top:18px;pointer-events:none;user-select:none}
+.st-giant span{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font-size:clamp(60px,16vw,230px);line-height:.95;font-weight:800;letter-spacing:-.045em;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-base{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;max-width:1120px;margin:0 auto;padding:18px 28px 28px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#86868b}
+.st-base a:hover{color:#f5f5f7}
+.st-up{margin-left:auto;color:#e8e8ed}
+@media (max-width:860px){
+  .st-cta{grid-template-columns:minmax(0,1fr);gap:36px;padding:64px 0 48px;align-items:start}
+  .st-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media (max-width:560px){
+  .st-in{padding:0 20px}
+  .st-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-lede{font-size:17px}
+  .st-b{flex:1 1 auto;justify-content:center}
+  .st-base{padding:16px 20px 24px}
+}
+</style>
+
 </head>
-<body class="page-index">
+<body class="page-index ax-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="st-mark" viewBox="0 0 167 167"><rect width="167" height="167" fill="#111111"/><rect x="13" y="13" width="141" height="141" fill="#ffffff"/><g transform="scale(0.125)"><g transform="translate(0.000000,1336.000000) scale(0.100000,-0.100000)" fill="#111111"><path d="M5095 9410 c-55 -5 -149 -18 -210 -29 -60 -11 -139 -23 -175 -26 -40 -4 -94 -20 -140 -40 -41 -19 -88 -37 -105 -41 -39 -9 -204 -92 -230 -115 -11 -10 -40 -27 -65 -39 -25 -12 -65 -37 -90 -56 -76 -60 -221 -207 -240 -245 -10 -19 -26 -41 -35 -49 -9 -8 -26 -32 -37 -54 -11 -23 -33 -56 -49 -73 -15 -18 -33 -52 -39 -75 -6 -24 -25 -72 -42 -107 -24 -49 -36 -99 -55 -220 -13 -86 -27 -187 -30 -224 -11 -127 44 -471 90 -564 13 -26 30 -64 37 -83 7 -19 23 -48 35 -65 12 -16 30 -45 39 -63 25 -48 155 -190 221 -242 32 -25 74 -59 94 -76 20 -17 53 -37 74 -43 21 -7 51 -24 67 -38 17 -14 56 -32 87 -40 31 -8 82 -27 112 -43 31 -15 90 -35 131 -43 41 -9 96 -24 121 -35 25 -11 91 -29 145 -40 55 -11 123 -30 152 -41 29 -12 93 -30 142 -41 50 -10 112 -29 138 -40 26 -12 85 -30 131 -41 47 -11 99 -28 115 -38 17 -11 49 -24 72 -30 23 -6 56 -22 75 -36 19 -13 54 -35 79 -49 66 -36 117 -91 161 -175 33 -63 39 -84 39 -134 0 -61 -27 -175 -59 -251 -25 -58 -126 -153 -176 -167 -22 -6 -69 -25 -105 -42 l-65 -32 -215 0 c-198 0 -221 2 -290 24 -143 45 -191 73 -279 161 -44 46 -84 93 -87 104 -4 12 -19 39 -35 61 -27 38 -60 132 -96 270 -40 155 -57 173 -131 141 -38 -16 -188 -40 -327 -51 -44 -3 -134 -17 -200 -30 -169 -32 -178 -34 -294 -45 -160 -15 -166 -23 -136 -184 8 -45 19 -132 24 -193 9 -100 15 -121 46 -179 19 -37 35 -75 35 -84 0 -27 93 -205 131 -249 19 -23 50 -60 70 -84 19 -23 45 -56 57 -74 27 -38 167 -153 187 -153 8 0 30 -14 49 -31 20 -17 62 -39 94 -48 33 -10 77 -30 98 -45 21 -14 45 -26 52 -26 7 0 68 -18 135 -40 67 -21 178 -48 247 -60 69 -11 159 -27 200 -35 221 -43 665 -38 868 9 59 14 143 30 187 36 53 8 97 21 130 39 28 16 75 34 105 40 30 6 75 24 100 40 25 15 61 34 80 41 19 8 50 25 68 39 18 13 54 35 80 48 87 43 310 241 342 302 10 21 26 43 35 51 9 8 26 32 37 54 11 22 33 56 49 76 16 20 33 58 40 90 6 30 21 71 34 91 32 50 42 94 55 234 7 66 16 142 21 169 12 62 11 169 -1 221 -5 23 -16 105 -24 184 -13 119 -20 150 -42 189 -14 26 -35 71 -45 100 -43 125 -218 335 -322 389 -18 8 -49 31 -70 49 -20 19 -41 34 -47 34 -5 0 -24 13 -43 29 -18 16 -55 38 -83 49 -27 10 -66 30 -87 45 -21 14 -61 33 -90 43 -29 9 -66 25 -82 35 -17 10 -64 25 -105 35 -41 9 -99 27 -128 40 -30 13 -93 31 -140 40 -48 9 -114 27 -147 40 -33 13 -101 32 -152 43 -50 11 -113 31 -140 44 -26 14 -69 30 -93 37 -25 6 -62 23 -83 37 -22 13 -58 30 -82 38 -99 29 -227 134 -291 238 -36 59 -38 67 -42 160 -4 92 -2 100 27 164 35 74 112 156 158 167 15 4 45 19 65 33 94 64 470 55 618 -16 36 -17 70 -31 77 -31 6 0 42 -33 80 -74 78 -84 106 -145 142 -313 11 -51 25 -101 31 -113 14 -26 51 -35 92 -21 48 16 229 38 413 51 165 11 317 29 465 55 118 20 137 45 105 135 -8 23 -22 94 -30 158 -22 158 -31 197 -60 240 -13 20 -29 60 -35 88 -13 60 -63 133 -208 305 -42 50 -76 81 -192 177 -19 16 -53 35 -75 42 -22 7 -53 22 -69 33 -30 21 -197 86 -291 112 -27 8 -97 19 -155 25 -58 6 -177 17 -265 26 -206 20 -404 25 -530 14z M8686 9189 c-43 -5 -124 -17 -180 -28 -137 -26 -152 -29 -296 -41 -134 -11 -354 -45 -407 -61 -65 -21 -64 -8 -63 -498 1 -393 -1 -446 -15 -460 -13 -13 -52 -17 -230 -21 -182 -4 -217 -8 -231 -22 -15 -14 -16 -55 -16 -378 0 -323 1 -364 16 -378 14 -14 49 -18 231 -22 172 -4 217 -8 229 -20 13 -13 16 -126 19 -845 4 -835 9 -956 42 -1058 38 -115 78 -213 112 -273 36 -63 153 -194 173 -194 5 0 32 -20 59 -44 27 -24 64 -47 83 -51 18 -4 56 -20 83 -35 28 -15 84 -35 126 -43 41 -9 99 -25 127 -36 37 -15 94 -24 190 -31 159 -11 293 -1 479 36 67 13 168 30 223 38 66 9 117 23 149 39 26 14 74 32 106 41 33 8 71 24 87 36 15 11 52 29 83 41 36 13 60 29 66 43 14 29 -21 274 -55 392 -14 46 -30 130 -37 187 -17 146 -38 171 -111 127 -19 -10 -65 -26 -103 -34 -39 -9 -101 -27 -138 -41 -61 -22 -83 -25 -208 -25 -162 0 -180 5 -255 77 -47 44 -53 55 -69 123 -9 41 -21 116 -26 165 -10 103 -11 1336 -1 1352 20 30 55 33 427 33 373 0 406 3 427 34 4 6 8 171 8 366 0 195 -4 360 -8 366 -21 31 -54 34 -427 34 -373 0 -407 3 -427 34 -4 6 -7 247 -7 535 1 493 0 526 -17 538 -20 14 -94 15 -218 2z"/></g></g></symbol><symbol id="st-logo" viewBox="0 0 558 167"><use href="#st-mark" width="167" height="167"/><g transform="translate(243 42) scale(0.125)"><g transform="translate(0.000000,680.000000) scale(0.100000,-0.100000)" fill="currentColor"><path d="M22985 5366 c-20 -14 -20 -27 -23 -1672 -2 -1549 -1 -1658 15 -1676 16 -18 33 -19 301 -16 261 3 285 4 297 21 11 15 13 141 14 640 1 581 9 790 31 877 6 19 25 71 44 115 27 61 48 92 89 130 50 46 128 101 168 117 43 17 209 28 300 20 l96 -9 65 -54 c36 -30 73 -66 82 -81 9 -14 26 -79 38 -145 22 -115 23 -138 25 -858 l2 -740 21 -17 c20 -16 49 -18 286 -18 251 0 265 1 284 20 20 20 20 33 20 768 0 907 -11 1106 -65 1210 -14 26 -34 67 -45 92 -66 146 -219 286 -341 310 -30 7 -79 20 -109 30 -137 46 -386 50 -480 8 -25 -11 -73 -28 -106 -39 -34 -10 -67 -26 -74 -34 -6 -7 -35 -27 -63 -44 -62 -36 -130 -100 -174 -164 -34 -49 -61 -59 -83 -32 -9 11 -13 155 -14 615 -1 561 -2 600 -19 617 -16 16 -44 18 -290 21 -226 2 -275 0 -292 -12z M1920 5235 c-191 -20 -318 -44 -395 -77 -38 -16 -87 -36 -107 -45 -20 -8 -47 -26 -59 -39 -12 -13 -36 -28 -54 -34 -57 -19 -242 -225 -265 -295 -7 -22 -26 -61 -42 -87 -43 -68 -55 -205 -39 -428 l13 -165 49 -100 c27 -55 61 -116 74 -135 13 -19 35 -52 49 -73 14 -20 50 -52 79 -71 29 -19 59 -41 67 -51 7 -9 25 -22 40 -30 15 -8 45 -29 68 -49 23 -19 57 -38 74 -41 18 -4 60 -18 92 -32 33 -13 91 -31 130 -38 39 -8 110 -27 157 -43 47 -16 115 -33 150 -37 35 -4 111 -22 169 -40 58 -18 129 -38 157 -45 29 -7 64 -21 79 -32 14 -11 47 -32 74 -47 63 -35 147 -130 156 -177 3 -19 5 -84 2 -143 l-4 -108 -46 -69 c-80 -120 -159 -163 -348 -190 -85 -12 -125 -13 -210 -4 -112 12 -279 52 -327 77 -15 9 -51 28 -79 43 -85 44 -226 165 -309 263 -86 101 -100 98 -225 -56 -30 -37 -87 -105 -126 -150 -83 -96 -94 -115 -94 -159 0 -68 135 -213 267 -285 26 -15 63 -39 81 -55 18 -15 38 -28 45 -28 7 0 34 -13 59 -29 26 -17 75 -39 110 -50 35 -10 88 -31 118 -44 30 -14 84 -28 120 -32 36 -4 83 -11 105 -15 22 -5 111 -16 199 -25 143 -14 175 -14 330 0 187 16 310 42 384 79 26 13 62 27 80 31 17 3 51 22 74 41 22 19 55 41 73 48 36 15 183 160 237 234 20 27 43 73 52 101 8 29 24 64 34 79 29 42 31 53 43 210 8 110 8 185 -1 297 -11 144 -14 153 -53 235 -22 47 -53 101 -67 120 -15 19 -35 52 -45 73 -19 42 -152 162 -190 171 -12 3 -45 21 -73 40 -28 18 -67 37 -87 40 -20 4 -56 20 -81 36 -29 18 -71 33 -116 40 -39 7 -94 23 -123 35 -28 13 -98 31 -156 40 -57 10 -136 28 -175 41 -39 12 -109 30 -155 39 -168 33 -328 136 -360 230 -15 46 -18 168 -6 240 8 42 17 57 68 107 33 32 72 61 87 64 15 3 59 14 97 24 130 34 249 43 350 26 258 -42 331 -58 365 -80 20 -13 54 -33 76 -44 22 -11 71 -50 109 -86 38 -36 78 -66 88 -66 22 0 77 56 122 125 18 28 41 57 50 65 9 7 25 30 35 50 10 20 26 43 35 50 26 22 85 118 85 139 0 27 -160 171 -223 201 -29 14 -66 35 -83 46 -16 12 -52 29 -80 37 -28 8 -68 24 -90 35 -38 19 -69 26 -239 57 -83 14 -318 36 -370 34 -16 -1 -86 -7 -155 -14z M14965 5186 c-18 -13 -19 -29 -16 -252 2 -189 5 -244 17 -261 l14 -23 420 0 c408 0 421 -1 440 -20 20 -20 20 -30 20 -1307 -1 -1154 1 -1288 15 -1302 13 -14 58 -16 303 -19 273 -3 289 -2 306 16 16 18 17 98 16 1304 l0 1285 21 19 c20 18 45 19 450 24 363 4 431 7 443 20 12 12 15 62 18 258 3 231 2 244 -16 258 -29 21 -2422 21 -2451 0z M4550 4461 c-63 -5 -108 -14 -135 -28 -22 -11 -69 -27 -105 -36 -36 -9 -96 -32 -133 -52 -38 -19 -74 -35 -81 -35 -7 0 -21 -9 -30 -19 -10 -11 -43 -31 -74 -46 -31 -15 -66 -37 -78 -48 -12 -12 -54 -49 -93 -82 -39 -33 -74 -70 -77 -82 -8 -31 12 -85 48 -130 16 -21 40 -59 53 -84 13 -25 31 -51 40 -59 9 -7 25 -31 36 -52 37 -73 94 -72 175 1 78 71 123 103 188 137 34 17 79 40 101 51 49 26 136 52 234 69 143 25 307 -19 380 -102 40 -46 51 -77 51 -151 0 -57 -19 -100 -63 -141 -46 -45 -249 -115 -379 -132 -51 -7 -131 -23 -178 -37 -47 -13 -125 -33 -174 -44 -49 -10 -103 -27 -121 -38 -17 -10 -55 -26 -85 -36 -29 -10 -73 -33 -97 -51 -23 -18 -51 -35 -61 -38 -29 -10 -115 -116 -161 -200 -41 -74 -44 -88 -54 -194 -8 -82 -8 -151 0 -245 11 -125 14 -137 56 -227 35 -74 60 -110 112 -163 37 -37 86 -77 109 -89 22 -11 51 -29 62 -40 41 -37 329 -88 500 -88 93 0 110 3 192 35 149 57 291 172 328 265 32 79 76 74 120 -12 47 -93 75 -126 144 -173 82 -56 95 -60 253 -76 102 -10 144 -10 232 1 158 20 201 55 191 160 -7 77 -35 271 -41 291 -9 27 -57 41 -117 34 -41 -4 -61 -2 -88 12 -64 33 -64 27 -70 723 -5 458 -9 634 -19 660 -6 19 -20 67 -30 107 -22 85 -73 171 -155 259 -47 51 -78 73 -160 114 -56 27 -112 50 -124 50 -13 0 -75 13 -138 30 -129 33 -307 45 -484 31z m494 -1297 c33 -33 13 -414 -26 -484 -71 -130 -109 -170 -203 -217 -152 -76 -283 -76 -409 0 -61 36 -72 48 -93 96 -50 113 -49 195 4 313 20 46 36 65 76 90 27 18 62 41 76 50 14 9 70 24 124 33 54 8 111 21 125 29 32 17 90 32 154 41 29 4 60 17 84 36 41 33 65 36 88 13z M18735 4451 c-149 -27 -316 -70 -350 -91 -16 -10 -49 -24 -73 -31 -23 -7 -59 -26 -80 -44 -20 -17 -53 -41 -73 -53 -39 -24 -135 -123 -191 -197 -20 -28 -52 -71 -71 -96 -45 -60 -53 -76 -62 -124 -3 -22 -20 -63 -35 -90 -25 -43 -32 -75 -50 -215 -12 -91 -25 -183 -30 -205 -17 -75 -14 -115 36 -484 10 -78 20 -114 38 -142 14 -20 31 -61 39 -91 13 -51 47 -106 115 -188 16 -19 39 -54 52 -77 28 -50 127 -138 186 -164 23 -10 47 -26 54 -35 19 -22 58 -40 105 -48 22 -4 67 -20 100 -36 47 -23 88 -33 185 -45 69 -8 165 -22 213 -31 78 -13 96 -14 170 0 45 8 129 20 187 26 135 14 148 17 192 47 20 13 61 32 92 41 31 9 77 33 102 52 92 71 236 216 259 260 13 25 32 54 44 64 13 12 21 31 21 53 0 28 -6 37 -31 51 -17 9 -43 27 -58 38 -14 12 -46 31 -71 44 -25 12 -60 36 -78 51 -18 16 -37 29 -43 29 -5 0 -33 16 -61 35 -28 20 -58 33 -66 30 -7 -3 -18 -5 -23 -5 -4 0 -24 -24 -43 -52 -56 -88 -134 -159 -219 -202 -68 -34 -91 -40 -180 -48 -133 -11 -213 2 -341 54 -108 45 -189 101 -219 152 -11 17 -30 42 -42 56 -13 14 -29 48 -36 75 -6 28 -18 70 -26 95 -25 73 -22 112 7 127 20 10 184 13 763 13 715 0 738 1 756 19 33 33 41 88 41 271 0 230 -22 414 -60 495 -15 33 -33 77 -40 98 -6 21 -22 50 -34 65 -12 15 -32 44 -44 65 -52 91 -181 211 -282 262 -19 10 -49 28 -65 41 -28 21 -64 31 -285 79 -110 24 -281 27 -395 6z m263 -500 c37 -10 86 -24 109 -30 24 -7 67 -33 100 -60 50 -42 64 -63 101 -144 35 -80 42 -105 42 -159 0 -108 41 -99 -473 -98 -255 0 -458 5 -472 10 -29 11 -31 29 -14 127 6 36 21 77 35 96 12 17 35 52 51 77 15 25 32 48 38 52 5 4 36 27 68 50 45 33 82 49 155 69 119 32 175 34 260 10z M21470 4465 c-8 -2 -49 -9 -90 -15 -132 -21 -316 -69 -382 -100 -34 -16 -69 -30 -75 -30 -7 0 -30 -15 -50 -33 -21 -18 -54 -43 -75 -55 -38 -23 -158 -146 -158 -162 0 -5 -18 -30 -40 -55 -22 -25 -40 -50 -40 -55 0 -4 -15 -27 -34 -49 -21 -25 -38 -60 -45 -90 -6 -28 -24 -76 -41 -108 -24 -48 -32 -82 -46 -193 -8 -74 -22 -166 -30 -203 -21 -103 -22 -94 36 -514 6 -49 21 -93 45 -138 19 -37 35 -77 35 -89 0 -13 11 -38 25 -57 14 -19 33 -47 42 -63 10 -16 32 -45 49 -65 17 -20 39 -50 47 -68 19 -35 160 -163 181 -163 8 0 33 -16 56 -35 23 -19 52 -37 64 -39 11 -3 35 -7 51 -11 17 -3 57 -19 90 -35 46 -23 88 -34 180 -45 66 -9 159 -23 206 -31 77 -14 94 -14 170 0 46 9 134 20 194 26 65 7 124 19 145 29 19 10 53 27 75 38 22 11 60 30 85 42 57 27 76 44 180 163 127 143 151 175 162 216 5 20 18 46 28 57 31 36 41 62 31 88 -12 32 -70 79 -118 96 -21 8 -52 24 -68 37 -17 12 -52 32 -79 44 -27 11 -64 34 -83 50 -65 57 -119 34 -172 -75 -47 -94 -129 -183 -204 -221 -34 -17 -76 -38 -93 -47 -46 -25 -158 -38 -234 -27 -128 18 -158 33 -314 149 -31 23 -51 49 -62 77 -9 24 -25 51 -35 60 -28 25 -46 97 -75 284 -24 161 -24 167 -9 270 32 211 46 267 81 322 19 29 34 58 34 65 0 21 79 102 135 140 28 18 59 40 71 48 32 24 222 38 339 26 76 -8 105 -15 134 -34 20 -14 52 -33 71 -44 51 -26 123 -110 144 -166 31 -84 94 -97 167 -34 42 36 105 82 156 113 18 11 46 32 61 46 15 14 42 33 59 42 53 27 57 101 8 167 -14 19 -34 53 -45 75 -36 74 -192 212 -275 243 -31 12 -66 28 -78 36 -67 43 -509 119 -587 100z M8225 4420 c-170 -3 -257 -9 -271 -17 -15 -8 -26 -31 -34 -65 -7 -29 -24 -75 -38 -103 -14 -27 -33 -82 -43 -122 -10 -39 -29 -93 -42 -120 -14 -26 -30 -73 -36 -103 -7 -30 -25 -82 -40 -115 -16 -33 -34 -87 -41 -120 -7 -33 -23 -78 -36 -101 -13 -22 -31 -74 -40 -115 -9 -41 -27 -92 -40 -114 -12 -22 -32 -77 -43 -122 -12 -45 -31 -98 -42 -117 -11 -20 -27 -64 -35 -98 -8 -35 -25 -88 -38 -118 -13 -30 -30 -75 -37 -100 -11 -34 -19 -46 -37 -48 -34 -5 -50 13 -63 76 -6 31 -22 79 -35 105 -14 26 -29 71 -34 99 -6 29 -23 81 -40 117 -16 36 -36 94 -44 128 -9 35 -26 84 -40 110 -13 27 -29 75 -36 108 -6 33 -22 78 -35 101 -13 22 -33 78 -45 124 -12 46 -32 102 -45 124 -12 23 -30 74 -39 115 -9 41 -27 93 -40 115 -13 23 -31 75 -40 116 -9 41 -25 89 -35 105 -10 17 -26 54 -35 83 -10 29 -26 57 -36 62 -11 6 -133 10 -299 10 l-281 0 -16 -25 c-21 -32 -13 -77 25 -132 16 -24 33 -69 40 -105 7 -35 25 -85 40 -113 16 -27 34 -75 40 -105 6 -30 25 -83 41 -116 16 -34 34 -83 40 -108 6 -26 21 -69 35 -96 13 -26 33 -79 43 -117 11 -38 31 -91 45 -118 15 -28 31 -75 38 -105 6 -30 23 -78 39 -105 15 -28 33 -76 39 -108 7 -31 23 -77 37 -103 13 -25 33 -76 43 -113 10 -37 30 -89 44 -116 15 -28 31 -75 38 -105 6 -30 23 -78 39 -105 15 -28 33 -76 39 -108 7 -31 24 -78 37 -104 14 -25 32 -74 41 -107 19 -75 76 -191 98 -200 22 -8 668 -8 690 0 22 9 83 132 96 196 7 29 24 77 40 106 15 29 33 78 39 110 7 31 23 76 37 99 14 24 33 77 44 118 10 42 29 95 43 118 13 23 29 67 36 97 7 30 25 80 40 110 15 30 33 80 40 110 7 30 23 73 36 96 12 22 31 72 40 110 9 38 29 92 44 119 16 28 33 76 40 107 6 32 24 81 39 110 16 29 33 77 40 106 6 29 24 78 40 110 16 31 34 82 40 112 7 30 23 73 36 95 13 23 32 76 43 119 11 43 32 95 46 117 33 48 35 110 6 139 -11 11 -28 19 -37 18 -10 -1 -130 -5 -268 -8z M8699 4401 l-24 -19 18 -49 c10 -26 24 -68 31 -93 7 -25 25 -69 40 -97 14 -29 31 -76 37 -105 6 -29 24 -75 39 -103 15 -27 34 -77 40 -110 7 -33 25 -82 40 -110 15 -27 35 -81 44 -119 9 -38 28 -88 41 -110 13 -23 29 -66 36 -96 6 -30 24 -81 40 -112 16 -32 34 -81 40 -110 6 -29 24 -75 39 -103 16 -27 36 -81 44 -118 9 -38 27 -87 41 -111 13 -23 29 -66 36 -96 6 -30 24 -81 40 -112 16 -32 34 -81 40 -110 6 -29 24 -75 39 -103 15 -27 35 -81 44 -119 9 -38 28 -88 41 -110 12 -23 26 -57 30 -76 11 -59 25 -87 51 -99 35 -15 673 -15 708 0 26 12 40 39 52 99 3 19 19 60 34 90 15 30 34 80 40 110 7 30 25 80 41 110 15 30 33 77 39 103 6 27 22 71 35 98 14 27 33 77 41 112 9 34 28 85 42 112 14 28 33 83 43 123 10 41 28 86 38 101 11 15 30 63 41 107 12 43 30 93 40 110 11 17 27 60 36 95 9 35 28 87 42 114 14 28 33 83 43 123 10 41 28 86 39 102 11 15 27 59 35 96 9 38 28 91 42 119 14 27 34 81 45 120 11 38 26 81 35 94 20 31 73 195 73 227 0 17 -8 27 -26 34 -14 6 -140 10 -283 10 l-257 0 -32 -32 c-37 -39 -55 -81 -72 -163 -7 -33 -23 -78 -35 -100 -13 -22 -33 -77 -44 -122 -12 -45 -30 -97 -40 -115 -11 -18 -29 -70 -40 -115 -12 -45 -31 -98 -42 -117 -11 -20 -29 -69 -39 -110 -11 -42 -29 -94 -41 -118 -12 -24 -30 -75 -40 -115 -10 -40 -28 -91 -40 -115 -12 -24 -30 -76 -41 -117 -10 -40 -27 -89 -38 -107 -12 -18 -28 -66 -36 -106 -15 -76 -39 -121 -68 -126 -34 -7 -73 50 -91 132 -10 43 -30 101 -45 129 -15 29 -34 85 -43 125 -9 40 -27 92 -41 115 -13 23 -31 75 -40 115 -8 40 -27 92 -40 115 -13 23 -30 69 -36 102 -7 33 -23 82 -37 108 -13 27 -32 81 -42 120 -10 40 -28 91 -40 115 -12 24 -30 75 -40 115 -10 40 -28 91 -40 115 -12 24 -30 75 -40 115 -23 92 -34 113 -74 137 -30 18 -52 20 -298 20 -248 0 -268 -1 -290 -19z M11296 4404 c-27 -27 -19 -86 24 -175 22 -46 40 -93 40 -105 0 -12 15 -51 33 -86 19 -35 40 -88 47 -118 7 -30 25 -77 40 -105 15 -27 33 -75 40 -105 7 -30 24 -75 38 -99 13 -25 33 -76 43 -114 9 -38 29 -85 42 -105 14 -20 30 -62 37 -92 7 -30 25 -80 41 -111 15 -31 33 -79 40 -105 6 -27 24 -71 39 -99 15 -27 33 -75 40 -105 7 -30 25 -78 41 -105 15 -28 33 -73 39 -100 6 -28 24 -75 39 -105 16 -30 36 -83 45 -117 8 -35 26 -80 40 -100 13 -21 29 -63 36 -93 7 -30 24 -77 38 -105 14 -27 38 -92 54 -143 l29 -93 -27 -82 c-15 -45 -39 -98 -54 -117 -15 -19 -35 -49 -44 -67 -22 -43 -134 -109 -212 -125 -32 -6 -124 -12 -204 -12 -130 0 -150 2 -197 23 -73 33 -98 24 -129 -43 -13 -30 -31 -98 -39 -157 -9 -57 -22 -134 -28 -170 -21 -106 -12 -119 113 -158 125 -38 183 -44 369 -38 182 7 205 11 306 46 33 11 77 23 98 26 20 3 52 19 70 34 17 16 47 36 65 45 18 10 82 65 141 124 77 77 114 123 133 164 15 31 32 59 38 63 6 4 26 40 45 80 18 40 38 75 44 79 6 4 18 33 27 64 9 31 29 77 44 102 15 25 33 70 40 100 7 30 28 86 47 125 18 38 33 79 33 90 0 12 15 52 34 91 18 38 39 94 46 124 7 30 23 74 37 98 14 24 34 76 44 115 11 40 29 87 40 106 11 18 26 60 34 92 7 33 25 79 39 103 14 23 33 74 42 112 9 38 28 88 41 112 14 24 34 76 45 115 10 40 28 86 39 103 10 17 26 60 35 95 9 35 26 82 39 105 13 22 32 72 41 110 9 38 28 88 41 112 14 24 34 76 45 115 10 40 28 86 39 103 10 17 26 60 35 95 9 35 27 83 40 106 13 23 30 68 37 100 8 32 24 76 36 98 26 49 26 50 1 75 -19 19 -33 20 -284 20 -145 0 -272 -3 -281 -6 -23 -9 -85 -137 -106 -221 -10 -40 -28 -91 -40 -115 -12 -24 -30 -75 -40 -115 -10 -39 -29 -93 -42 -120 -14 -26 -30 -75 -37 -108 -6 -33 -23 -79 -37 -103 -13 -23 -31 -75 -39 -115 -8 -40 -26 -91 -40 -114 -13 -23 -32 -75 -41 -115 -8 -40 -28 -98 -44 -128 -15 -30 -33 -82 -39 -115 -7 -33 -23 -82 -37 -108 -13 -26 -29 -72 -35 -102 -16 -83 -58 -109 -85 -54 -28 56 -66 159 -83 219 -9 36 -28 88 -42 115 -14 28 -31 77 -38 110 -7 33 -25 84 -41 113 -15 29 -33 78 -39 110 -7 31 -25 82 -41 113 -15 31 -35 87 -44 125 -9 38 -26 87 -39 109 -13 22 -29 64 -35 94 -6 30 -27 89 -46 132 -19 42 -35 87 -35 100 0 13 -12 49 -26 79 -15 30 -37 87 -49 125 -16 51 -28 73 -46 82 -17 9 -100 13 -296 13 -234 0 -274 -2 -287 -16z"/></g></g></symbol></defs></svg>
 
-<header class="gnav" id="gnav">
-  <nav class="gnav-inner" aria-label="Main">
-    <a href="index.html" class="brand" aria-label="Savvy Tech home"><svg viewBox="0 0 558 167"><use href="#st-logo"/></svg></a>
-    <ul id="navlinks">
-      <li><a href="work.html">Work</a></li>
-      <li><a href="web-design.html">Web design</a></li>
-      <li><a href="graphic-design.html">Graphic design</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="plans.html">Plans</a></li>
-      <li><a href="templates.html">Templates</a></li>
-      <li><a href="partners.html">Partners</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
+<header class="ax-nav" id="gnav">
+  <nav class="ax-nav-in" aria-label="Global">
+    <ul class="ax-nav-list">
+      <li class="ax-brand"><a href="index.html" class="ax-logo brand" aria-label="Savvy Tech home"><svg viewBox="0 0 558 167" aria-hidden="true"><use href="#st-logo"/></svg></a></li>
+      <li class="ax-link"><a class="ax-l" href="work.html">Work</a></li>
+      <li class="ax-link"><a class="ax-l" href="web-design.html">Web design</a></li>
+      <li class="ax-link"><a class="ax-l" href="graphic-design.html">Graphic design</a></li>
+      <li class="ax-link"><a class="ax-l" href="services.html">Services</a></li>
+      <li class="ax-link"><a class="ax-l" href="plans.html">Plans</a></li>
+      <li class="ax-link"><a class="ax-l" href="templates.html">Templates</a></li>
+      <li class="ax-link"><a class="ax-l" href="partners.html">Partners</a></li>
+      <li class="ax-link"><a class="ax-l" href="about.html">About</a></li>
+      <li class="ax-link"><a class="ax-l" href="contact.html">Contact</a></li>
+      <li><button type="button" class="ax-ico" id="cartOpen" aria-label="Your cart"><svg viewBox="0 0 14 44" aria-hidden="true"><path fill="currentColor" d="M11.36 17.45h-1.58v-.44a2.78 2.78 0 0 0-5.56 0v.44H2.64A1.63 1.63 0 0 0 1 19.08v7.88a1.63 1.63 0 0 0 1.64 1.63h8.72A1.63 1.63 0 0 0 13 26.96v-7.88a1.63 1.63 0 0 0-1.64-1.63ZM5.27 17.01a1.73 1.73 0 0 1 3.46 0v.44H5.27ZM12 26.96a.63.63 0 0 1-.64.63H2.64a.63.63 0 0 1-.64-.63v-7.88a.63.63 0 0 1 .64-.63h8.72a.63.63 0 0 1 .64.63Z"/></svg><span class="badge" id="cartCount" hidden>1</span></button></li>
+      <li><button type="button" class="ax-ico ax-menu menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button></li>
     </ul>
-    <div class="nav-right">
-      <button type="button" class="cart-btn" id="cartOpen" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartCount" hidden>1</span></button>
-      <a href="contact.html" class="nav-cta">Start a project</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+    <div class="ax-drop">
+      <ul id="navlinks">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="web-design.html">Web design</a></li>
+        <li><a href="graphic-design.html">Graphic design</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="plans.html">Plans</a></li>
+        <li><a href="templates.html">Templates</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="ax-drop-sub">Questions? <a href="https://wa.me/14734198308" target="_blank" rel="noopener">Message us on WhatsApp</a> or call +1 (473) 419-8308.</p>
     </div>
   </nav>
 </header>
 
-<main id="top">
+<main class="ax-main" id="top">
 
-<section class="hero center">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="blobs"><i></i><i></i><i></i><i></i><i></i></div>
-    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/media/aa4589563200.jpg">></video>
-    <div class="hero-shade"></div>
-  </div>
-  <div class="wrap hero-inner">
-    <p class="kicker"><svg viewBox="0 0 167 167" role="img" aria-label="Savvy Tech"><use href="#st-mark"/></svg></p>
-    <h1 class="headline">Design that does the work.</h1>
-    <p class="sub">Web design, graphic design and branding for businesses across Grenada and the Caribbean.</p>
-    <div class="btns">
-      <a href="work.html" class="btn btn-fill">See the work</a>
-      <a href="contact.html" class="btn btn-line">Start a project</a>
+  <section class="ax-hero media" aria-label="Savvy Tech">
+    <div class="ax-poster" style="background-image:url(assets/media/hero-2026.jpg)"></div>
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/media/hero-2026.jpg"></video>
+    <a class="ax-hit" href="work.html" aria-hidden="true" tabindex="-1"></a>
+    <div class="ax-copy">
+      <h1 class="ax-h">Design that does the work.</h1>
+      <p class="ax-s">Web design, graphic design and branding for Grenada and the Caribbean.</p>
+      <div class="ax-cta"><a class="ax-btn" href="work.html">See the work</a></div>
     </div>
-  </div>
-</section>
+    <button type="button" class="ax-play" id="heroPP" aria-label="Pause the background video"><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1.5h2.6v11H3zM8.4 1.5H11v11H8.4z"/></svg></button>
+  </section>
 
-<div class="sp">
-<section id="plans" class="sp-hero">
-    <div class="wrap">
-      <h2>Your website.<br>Your domain.<br>One simple subscription.</h2>
-      <p class="lede">A modern, fast website for your business with no large upfront cost. You own every file and your domain name from day one.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="plans.html#pricing">See the plans</a>
-        <a class="btn btn-outline" href="contact.html">Talk to us</a>
+  <section class="ax-hero" aria-label="Website plans">
+    <a class="ax-hit" href="plans.html" aria-hidden="true" tabindex="-1"></a>
+    <div class="ax-copy">
+      <h2 class="ax-h">Websites</h2>
+      <p class="ax-s">Your website. Your domain. One simple subscription.<sup><a href="#fn1">1</a></sup></p>
+      <div class="ax-cta">
+        <a class="ax-btn" href="plans.html">Learn more</a>
+        <a class="ax-btn o" href="plans.html#pricing">See plans</a>
       </div>
-      <p class="prepared">All prices in <b>XCD</b> &nbsp;&middot;&nbsp; <a href="Savvy-Tech-Website-Proposal.pdf" download>Download the PDF</a></p>
-      <div class="sp-device" aria-hidden="true">
-        <div class="bar"><i></i><i></i><i></i><span class="url">www.yourbusiness.com</span></div>
-        <div class="screen">
-          <div>
-            <h3>Open today in St. George's.</h3>
-            <p>Menus, services, hours and directions. Customers find you, then call or message you straight from their phone.</p>
-            <span class="pill">Message us on WhatsApp</span>
-          </div>
-          <div class="img"></div>
+    </div>
+    <div class="ax-devices" aria-hidden="true">
+      <div class="ax-mac"><div class="ax-mac-screen"><img src="assets/media/gmdc-2026.jpg" alt=""></div><div class="ax-mac-base"></div></div>
+      <div class="ax-phone"><img src="assets/media/wjr-mobile.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <section class="ax-hero white split" aria-label="Website templates">
+    <a class="ax-hit" href="templates.html" aria-hidden="true" tabindex="-1"></a>
+    <div class="ax-fan" aria-hidden="true">
+      <div class="card c1"><img src="templates/shots/spice-pop.webp" alt=""></div>
+      <div class="card c2"><img src="templates/shots/atelier.webp" alt=""></div>
+      <div class="card c3"><img src="templates/shots/reef.webp" alt=""></div>
+      <div class="card c4"><img src="templates/shots/counsel.webp" alt=""></div>
+      <div class="ax-tab"><img src="templates/shots/ezee-signature.webp" alt=""></div>
+    </div>
+    <div class="ax-copy">
+      <h2 class="ax-h">Templates</h2>
+      <p class="ax-s">29 ready-made designs. Pick a look and we make it yours.</p>
+      <div class="ax-cta">
+        <a class="ax-btn" href="templates.html">Learn more</a>
+        <a class="ax-btn o" href="templates.html#gallery">Browse</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ax-grid" aria-label="More from Savvy Tech">
+    <article class="ax-tile">
+      <a class="ax-hit" href="graphic-design.html" aria-hidden="true" tabindex="-1"></a>
+      <div class="ax-copy">
+        <h3 class="ax-h">Graphic design</h3>
+        <p class="ax-s">Brands people remember.</p>
+        <div class="ax-cta"><a class="ax-btn" href="graphic-design.html">Learn more</a><a class="ax-btn o" href="contact.html">Start a brand</a></div>
+      </div>
+      <div class="ax-art lb"><div class="ax-posters"><img data-img="terra-d" data-gallery alt="Terra D Governor festival promo"><img class="t" data-img="pg-story-adventure" data-gallery alt="Pure Grenada pull-up banner"><img class="w" data-img="sign-painted" data-gallery alt="Grenada letter sign, illustrated edition"></div></div>
+    </article>
+
+    <article class="ax-tile dark bottom">
+      <a class="ax-hit" href="plans.html#custom" aria-hidden="true" tabindex="-1"></a>
+      <div class="ax-art">
+        <div class="ax-builder" aria-hidden="true">
+          <div class="row on"><span class="box"></span>Online booking</div>
+          <div class="row on"><span class="box"></span>Online payments</div>
+          <div class="row"><span class="box"></span>Online store</div>
+          <div class="row on"><span class="box"></span>Copywriting</div>
+          <div class="tot"><span>Your custom plan</span><b>$3,400 XCD</b></div>
         </div>
       </div>
+      <div class="ax-copy">
+        <h3 class="ax-h">Custom plan</h3>
+        <p class="ax-s">Build exactly the website you need.</p>
+        <div class="ax-cta"><a class="ax-btn" href="plans.html#custom">Learn more</a><a class="ax-btn o" href="plans.html#custom">Build your plan</a></div>
+      </div>
+    </article>
+
+    <article class="ax-tile">
+      <a class="ax-hit" href="services.html" aria-hidden="true" tabindex="-1"></a>
+      <div class="ax-copy">
+        <h3 class="ax-h">Services</h3>
+        <p class="ax-s">Websites, brands, print, dashboards,<br>hosting and IT. Under one roof.</p>
+        <div class="ax-cta"><a class="ax-btn" href="services.html">Learn more</a><a class="ax-btn o" href="contact.html">Start a project</a></div>
+      </div>
+      <div class="ax-art"><div class="ax-icons" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
+        <span><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      </div></div>
+    </article>
+
+    <article class="ax-tile dark about">
+      <a class="ax-hit" href="about.html" aria-hidden="true" tabindex="-1"></a>
+      <div class="ax-copy">
+        <h3 class="ax-h">About Savvy Tech</h3>
+        <p class="ax-s">Making things look right and work right.</p>
+        <div class="ax-cta"><a class="ax-btn" href="about.html">Learn more</a><a class="ax-btn o" href="work.html">See the work</a></div>
+      </div>
+      <div class="ax-art"><div class="ax-markbig"><svg viewBox="0 0 167 167" role="img" aria-label="Savvy Tech"><use href="#st-mark"/></svg></div></div>
+      <p class="ax-years">Over 13 years in Grenada and the Caribbean.</p>
+    </article>
+
+    <article class="ax-tile blue">
+      <a class="ax-hit" href="partners.html" aria-hidden="true" tabindex="-1"></a>
+      <div class="ax-copy">
+        <h3 class="ax-h">Partners</h3>
+        <p class="ax-s">The people we work alongside, and<br>the young IT talent we support.</p>
+        <div class="ax-cta"><a class="ax-btn" href="partners.html">Learn more</a><a class="ax-btn o" href="partners.html#sponsorship">Sponsorship</a></div>
+      </div>
+      <div class="ax-art"><div class="ax-medal" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="axGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs><path d="M8.5 2h7l-1.8 6h-3.4z"/><circle cx="12" cy="15" r="6.3"/><circle cx="12" cy="15" r="4.4"/><path d="M12 12.4l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.3 1.8-.3z"/></svg></div></div>
+    </article>
+
+    <article class="ax-tile dark">
+      <a class="ax-hit" href="contact.html" aria-hidden="true" tabindex="-1"></a>
+      <div class="ax-copy">
+        <h3 class="ax-h">Have a project in mind?</h3>
+        <p class="ax-s">Tell us what you need. We'll reply within the hour.</p>
+        <div class="ax-cta"><a class="ax-btn" href="contact.html">Contact us</a><a class="ax-btn o" href="https://wa.me/14734198308" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+      <div class="ax-art"><div class="ax-chat" aria-hidden="true">
+        <p class="me">Hi Savvy Tech, I need a website for my tour company.</p>
+        <p class="them">Happy to help! Do you want online booking too?</p>
+        <p class="me">Yes please, with WhatsApp quotes.</p>
+      </div></div>
+    </article>
+  </section>
+
+  <section class="ax-gal" aria-label="Websites we've built">
+    <h2>Built by Savvy Tech.</h2>
+    <div class="ax-viewport">
+      <div class="ax-track" id="axTrack">
+        <div class="ax-slide" role="group" aria-roledescription="slide" aria-label="WJR Taxi Tours and Auto Rentals">
+          <img src="assets/media/wjr-transport.jpg" alt="WJR Taxi Tours and Auto Rentals website homepage, designed by Savvy Tech">
+          <div class="ax-cap"><a class="ax-pill" href="https://wjrtransport.com" target="_blank" rel="noopener">Visit site</a><p><b>WJR Taxi Tours and Auto Rentals</b> &bull; Taxi, tours and car rentals.</p></div>
+        </div>
+        <div class="ax-slide" role="group" aria-roledescription="slide" aria-label="GMDC">
+          <img src="assets/media/gmdc-2026.jpg" alt="Grenada Medical and Dental Council website homepage, designed by Savvy Tech">
+          <div class="ax-cap"><a class="ax-pill" href="https://gmdc.gd" target="_blank" rel="noopener">Visit site</a><p><b>GMDC</b> &bull; Grenada Medical and Dental Council.</p></div>
+        </div>
+        <div class="ax-slide" role="group" aria-roledescription="slide" aria-label="Maquillage Beauty">
+          <img src="assets/media/61eca125e115.jpg" alt="Maquillage Beauty website homepage, designed by Savvy Tech">
+          <div class="ax-cap"><a class="ax-pill" href="https://maquillagebeautytt.com" target="_blank" rel="noopener">Visit site</a><p><b>Maquillage Beauty</b> &bull; Beauty studio booking.</p></div>
+        </div>
+        <div class="ax-slide" role="group" aria-roledescription="slide" aria-label="GNAB">
+          <img src="assets/media/6fbea33af87e.jpg" alt="Grenada National Accreditation Board website homepage, designed by Savvy Tech">
+          <div class="ax-cap"><a class="ax-pill" href="https://accreditation.gd" target="_blank" rel="noopener">Visit site</a><p><b>GNAB</b> &bull; Grenada National Accreditation Board.</p></div>
+        </div>
+        <div class="ax-slide" role="group" aria-roledescription="slide" aria-label="King J's Taxi and Tours">
+          <img src="assets/media/a93332dca4aa.jpg" alt="King J's Taxi and Tours website homepage, designed by Savvy Tech">
+          <div class="ax-cap"><a class="ax-pill" href="https://ghosten22.github.io/kingtours/index.html" target="_blank" rel="noopener">Visit site</a><p><b>King J's Taxi and Tours</b> &bull; Island tours and airport transfers.</p></div>
+        </div>
+      </div>
+      <div class="ax-row" id="axRow"></div>
+    </div>
+    <div class="ax-dots">
+      <ol role="tablist" id="axDots" aria-label="Choose a website"></ol>
+      <button type="button" class="ax-pp" id="axPP" aria-label="Pause the gallery"><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1.5h2.6v11H3zM8.4 1.5H11v11H8.4z"/></svg></button>
     </div>
   </section>
-<section id="web" class="alt" aria-label="Featured websites">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Already working for Grenada and the Caribbean.</h2>
-        <p>A few of the websites Savvy Tech has built for businesses and national organisations across Grenada and the Caribbean.</p>
-      </div>
-      <div class="ap-grid">
-        <article class="ap-tile">
-          <h3>Maquillage Beauty</h3>
-          <p>A booking-first site for a beauty studio.</p>
-          <div class="ap-btns"><a class="btn btn-primary" href="https://maquillagebeautytt.com" target="_blank" rel="noopener">Visit site</a><a class="btn btn-outline" href="work.html">More work</a></div>
-          <a class="ap-shot" href="https://maquillagebeautytt.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/media/d31eac01abda.jpg" alt="Maquillage Beauty website homepage, designed by Savvy Tech"></a>
-        </article>
-        <article class="ap-tile dark">
-          <h3>King J's Taxi and Tours</h3>
-          <p>Island tours and airport transfers, booked in a few taps.</p>
-          <div class="ap-btns"><a class="btn btn-primary" href="https://ghosten22.github.io/kingtours/index.html" target="_blank" rel="noopener">Visit site</a><a class="btn btn-outline" href="work.html">More work</a></div>
-          <a class="ap-shot" href="https://ghosten22.github.io/kingtours/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/media/60b6696c0596.jpg" alt="King J's Taxi and Tours website homepage, designed by Savvy Tech"></a>
-        </article>
-        <article class="ap-tile dark">
-          <h3>GMDC</h3>
-          <p>A clear, trusted home for the Grenada Medical and Dental Council.</p>
-          <div class="ap-btns"><a class="btn btn-primary" href="https://gmdc.gd" target="_blank" rel="noopener">Visit site</a><a class="btn btn-outline" href="work.html">More work</a></div>
-          <a class="ap-shot" href="https://gmdc.gd" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/media/85219a9ea42d.jpg" alt="Grenada Medical and Dental Council website homepage, designed by Savvy Tech"></a>
-        </article>
-        <article class="ap-tile">
-          <h3>GNAB</h3>
-          <p>Accreditation and CSME certificate services for the Grenada National Accreditation Board.</p>
-          <div class="ap-btns"><a class="btn btn-primary" href="https://accreditation.gd" target="_blank" rel="noopener">Visit site</a><a class="btn btn-outline" href="work.html">More work</a></div>
-          <a class="ap-shot" href="https://accreditation.gd" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/media/de25a5f71bc1.jpg" alt="Grenada National Accreditation Board website homepage, designed by Savvy Tech"></a>
-        </article>
-      </div>
-    </div>
-  </section>
-</div>
-
-<section class="hp-tpl" id="templates" aria-label="Website templates">
-  <div class="wrap">
-    <p class="kick">New</p>
-    <h2>Templates.<br><span>Pick a look. We make it yours.</span></h2>
-    <p>29 ready-made website designs for boutiques, rentals, tours, taxis and professional firms.</p>
-    <div class="btns">
-      <a class="btn btn-fill" href="templates.html">Browse templates</a>
-      <a class="btn btn-line" href="plans.html#pricing">See the plans</a>
-    </div>
-    <div class="hp-strip">
-      <a href="templates.html#gallery" aria-label="Lagoon template"><img src="templates/shots/ezee-signature.webp" alt="" loading="lazy"></a>
-      <a href="templates.html#gallery" aria-label="Atelier template"><img src="templates/shots/atelier.webp" alt="" loading="lazy"></a>
-      <a href="templates.html#gallery" aria-label="Cinema template"><img src="templates/shots/cinema.webp" alt="" loading="lazy"></a>
-      <a href="templates.html#gallery" aria-label="Counsel template"><img src="templates/shots/counsel.webp" alt="" loading="lazy"></a>
-      <a href="templates.html#gallery" aria-label="Midnight template"><img src="templates/shots/midnight.webp" alt="" loading="lazy"></a>
-    </div>
-  </div>
-</section>
-
-<section class="tiles" aria-label="Graphic design">
-<article class="tile full dark" id="graphic">
-    <p class="tag">Graphic design</p>
-    <h2 class="h2">Brands people remember.</h2>
-    <p class="sub muted">Logos, identity systems, print and social graphics.</p>
-    <div class="btns">
-      <a href="graphic-design.html" class="btn btn-fill btn-sm" data-jump="graphic">See graphic work</a>
-      <a href="contact.html" class="btn btn-line btn-sm">Start a brand project</a>
-    </div>
-    <div class="art"><div class="poster"><img data-img="terra-d" data-gallery alt="Terra D Governor festival promo"><img class="tall" data-img="pg-story-adventure" data-gallery alt="Pure Grenada pull-up banner"><img class="wide" data-img="sign-painted" data-gallery alt="Grenada letter sign, illustrated edition"></div></div>
-  </article>
-</section>
-
-<section class="home-promos" aria-label="More from Savvy Tech">
-  <div class="ap-grid">
-    <article class="ap-tile">
-      <h3>What we do.</h3>
-      <p>Websites, brands, print, dashboards, hosting and IT, under one roof.</p>
-      <div class="ap-btns"><a class="btn btn-primary" href="services.html">Learn more</a><a class="btn btn-outline" href="contact.html">Start a project</a></div>
-      <div class="ap-art ap-art-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V7"/></svg></div>
-    </article>
-    <article class="ap-tile dark">
-      <h3>About Savvy Tech.</h3>
-      <p>Over 13 years of making things look right and work right.</p>
-      <div class="ap-btns"><a class="btn btn-primary" href="about.html">Learn more</a><a class="btn btn-outline" href="work.html">See the work</a></div>
-      <div class="ap-art"><svg viewBox="0 0 167 167" class="ap-mark" role="img" aria-label="Savvy Tech"><use href="#st-mark"/></svg></div>
-    </article>
-    <article class="ap-tile dark">
-      <h3>Partners.</h3>
-      <p>People we work alongside, and the young IT talent we support in Grenada.</p>
-      <div class="ap-btns"><a class="btn btn-primary" href="partners.html">Learn more</a><a class="btn btn-outline" href="partners.html#sponsorship">Sponsorship</a></div>
-      <div class="ap-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6l-1.6 5.6h-2.8z"/><circle cx="12" cy="15" r="6"/><path d="M12 11.6l1 2 2.2.3-1.6 1.6.4 2.2-2-1-2 1 .4-2.2-1.6-1.6 2.2-.3z"/></svg></div>
-    </article>
-    <article class="ap-tile">
-      <h3>Have a project in mind?</h3>
-      <p>Tell us what you need and we'll reply within the hour.</p>
-      <div class="ap-btns"><a class="btn btn-primary" href="contact.html">Contact us</a><a class="btn btn-outline" href="https://wa.me/14734198308" data-wa target="_blank" rel="noopener">Chat on WhatsApp</a></div>
-      <div class="ap-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div>
-    </article>
-  </div>
-</section>
 
 </main>
+
 
 <div class="sp">
 <aside class="cart no-print" id="cart" aria-label="Your cart" hidden>
@@ -1106,24 +1455,63 @@ html{scroll-padding-top:100px}
   <p class="lb-cap" id="lbCap"></p>
 </div>
 
-<footer>
-  <div class="wrap">
-    <p class="foot-crumb"><a href="#top" aria-label="Savvy Tech home"><svg viewBox="0 0 167 167" aria-hidden="true"><use href="#st-mark"/></svg></a><span aria-hidden="true">›</span>Savvy Tech</p>
-    <div class="foot-cols">
-      <div class="foot-logo"></div>
-      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="web-design.html">Web design</a></li><li><a href="graphic-design.html">Graphic design</a></li></ul></div>
-      <div><h4>Services</h4><ul><li><a href="services.html">All services</a></li><li><a href="plans.html">Website plans</a></li><li><a href="templates.html">Templates</a></li><li><a href="plans.html#pricing">Pricing</a></li><li><a href="plans.html#faq">Questions</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="partners.html">Partners</a></li><li><a href="partners.html#sponsorship">Sponsorship</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:ghosten@savvytechllc.net">Email</a></li><li><a href="https://wa.me/14734198308" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="contact.html">Contact page</a></li></ul></div>
-      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/savvy_tech_gnd/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/greg-hosten-3477531a5/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/afgraphicsdesigns/" target="_blank" rel="noopener">AF Graphics Designs</a></li></ul></div>
+<footer class="st-foot" aria-label="Savvy Tech footer">
+  <div class="st-line" aria-hidden="true"></div>
+  <div class="st-in">
+    <section class="st-cta" aria-label="Start a project">
+      <div class="st-cta-copy">
+        <p class="st-kick"><span class="st-dot" aria-hidden="true"></span>Start a project</p>
+        <h2>Let's build something<br><span>that works.</span></h2>
+        <p class="st-lede">Websites, brands and graphics for businesses across Grenada and the Caribbean.</p>
+        <div class="st-btns">
+          <a class="st-b solid" href="https://wa.me/14734198308" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp us</a>
+          <a class="st-b line" href="mailto:ghosten@savvytechllc.net" data-mail>Send an email <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <ul class="st-contact">
+        <li><span>Call or WhatsApp</span><a href="tel:+14734198308">+1 (473) 419-8308</a></li>
+        <li><span>Email</span><a href="mailto:ghosten@savvytechllc.net">ghosten@savvytechllc.net</a></li>
+        <li><span>Studio</span><b>St. George's, Grenada</b></li>
+      </ul>
+    </section>
+
+    <div class="st-grid">
+      <div class="st-brand">
+        <a href="index.html" class="st-logo" aria-label="Savvy Tech home"><svg viewBox="0 0 558 167" aria-hidden="true"><use href="#st-logo"/></svg></a>
+        <p>Design that does the work.</p>
+        <div class="st-social">
+          <a href="https://www.instagram.com/savvy_tech_gnd/" target="_blank" rel="noopener" aria-label="Savvy Tech on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.linkedin.com/in/greg-hosten-3477531a5/" target="_blank" rel="noopener" aria-label="Savvy Tech on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M11.5 16v-3.2a2 2 0 0 1 4 0V16M11.5 10.5V16"/></svg></a>
+          <a href="https://www.instagram.com/afgraphicsdesigns/" target="_blank" rel="noopener" class="st-tag">AF Graphics Designs</a>
+        </div>
+      </div>
+      <nav class="st-cols" aria-label="Footer">
+        <div><h3>Explore</h3><ul><li><a href="work.html">Work</a></li><li><a href="web-design.html">Web design</a></li><li><a href="graphic-design.html">Graphic design</a></li><li><a href="templates.html">Templates</a></li></ul></div>
+        <div><h3>Website plans</h3><ul><li><a href="plans.html">Plans</a></li><li><a href="plans.html#pricing">Pricing</a></li><li><a href="plans.html#custom">Custom plan</a></li><li><a href="plans.html#faq">Questions</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="partners.html">Partners</a></li><li><a href="partners.html#sponsorship">Sponsorship</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      </nav>
     </div>
-    <p class="foot-more">More ways to reach us: <a href="https://wa.me/14734198308" target="_blank" rel="noopener">message us on WhatsApp</a> or <a href="mailto:ghosten@savvytechllc.net">send an email</a>. Or call +1 (473) 419-8308.</p>
-    <div class="foot-base">
-      <span>Copyright &copy; <span id="yr">2026</span> Savvy Tech. All rights reserved.</span>
-      <span>St. George's, Grenada</span>
-    </div>
+
+    <details class="st-notes">
+      <summary>Good to know</summary>
+      <ol>
+        <li id="fn1">New clients start on a Quarterly, 6 Months or Yearly plan. The Monthly plan is available once your first quarter is complete. The Yearly plan is a 12-month commitment. See <a href="plans.html#pricing">website plans</a> for details.</li>
+        <li>All prices are in Eastern Caribbean dollars (XCD). You own every file and your domain name from day one.</li>
+        <li>Custom plan totals are estimates. Savvy Tech confirms your final quote and payment terms before any work starts.</li>
+        <li>Websites and graphics shown were designed by Savvy Tech for its clients.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="st-giant" aria-hidden="true"><span>Savvy Tech</span></div>
+
+  <div class="st-base">
+    <span>&copy; <span id="yr">2026</span> Savvy Tech. All rights reserved.</span>
+    <a href="sitemap.xml">Site map</a>
+    <a href="#top" class="st-up">Back to top <span aria-hidden="true">&uarr;</span></a>
   </div>
 </footer>
+
 
 <script>
   const HERO_MP4=null;
@@ -1131,7 +1519,7 @@ html{scroll-padding-top:100px}
   menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.setAttribute('aria-label',o?'Close menu':'Open menu');});
   document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);}));
   const buttons=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('#grid .card');
-  const STATUSES=['ongoing','dev','archived'];
+  const STATUSES=['ongoing','dev','completed','archived'];
   let workUpd=null;
   function applyFilter(f){buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===f));cards.forEach(c=>c.hidden=!(f==='all'||(STATUSES.includes(f)?c.dataset.status===f:c.dataset.type===f)));
     const g=document.getElementById('grid');if(g)g.scrollLeft=0;if(workUpd)workUpd();}
@@ -1155,7 +1543,7 @@ html{scroll-padding-top:100px}
   document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
   const hv=document.getElementById('heroVideo');
   if(hv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    try{hv.src='assets/media/hero.mp4';
+    try{hv.src=(innerWidth<=734?'assets/media/hero-2026-720.mp4':'assets/media/hero-2026-1080.mp4');
       hv.addEventListener('playing',()=>hv.classList.add('on'));
       hv.play().catch(()=>{});}catch(e){}
   }
@@ -1211,7 +1599,6 @@ html{scroll-padding-top:100px}
   if(!touch) window.addEventListener('resize',size);
 })();
 </script>
-<button type="button" class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 <script>
 (function(){
   var b=document.getElementById('toTop'); if(!b) return;
@@ -1341,6 +1728,74 @@ html{scroll-padding-top:100px}
   document.querySelectorAll('.lnav a[href^="#f-"]').forEach(function(a){a.addEventListener('click',function(e){
     e.preventDefault(); var k=a.getAttribute('href').slice(3); applyFilter(k);
     try{history.replaceState(null,'','#f-'+k);}catch(_){} document.getElementById('work').scrollIntoView({behavior:'smooth'});});});
+})();
+</script>
+<script>
+/* apple.com style homepage: gallery carousel, video pause, mobile menu, footer accordions */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PAUSE='<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1.5h2.6v11H3zM8.4 1.5H11v11H8.4z"/></svg>';
+  var PLAY='<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3.5 1.6v10.8L12 7z"/></svg>';
+
+  /* mobile menu: lock the page behind the open menu */
+  var nav=document.getElementById('gnav');
+  if(nav&&window.MutationObserver){new MutationObserver(function(){document.body.classList.toggle('ax-lock',nav.classList.contains('open'))}).observe(nav,{attributes:true,attributeFilter:['class']});}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){document.getElementById('menuBtn').click();}});
+
+  /* hero video pause / play */
+  var hv=document.getElementById('heroVideo'),hp=document.getElementById('heroPP');
+  if(hv&&hp){
+    if(reduce){hp.innerHTML=PLAY;hp.setAttribute('aria-label','Play the background video');}
+    hp.addEventListener('click',function(){
+      if(hv.paused){if(!hv.src)hv.src=(innerWidth<=734?'assets/media/hero-2026-720.mp4':'assets/media/hero-2026-1080.mp4');hv.play().catch(function(){});hp.innerHTML=PAUSE;hp.setAttribute('aria-label','Pause the background video');}
+      else{hv.pause();hp.innerHTML=PLAY;hp.setAttribute('aria-label','Play the background video');}
+    });
+  }
+
+  /* gallery */
+  var track=document.getElementById('axTrack'),row=document.getElementById('axRow'),dots=document.getElementById('axDots'),pp=document.getElementById('axPP');
+  if(!track)return;
+  var TPL=[["ezee-signature","Lagoon"],["atelier","Atelier"],["cinema","Cinema"],["reef","Reef"],["counsel","Counsel"],["spice-pop","Spice Pop"],["noir","Noir"],["midnight","Midnight"],["vivid","Vivid"],["coastline","Coastline"]];
+  row.innerHTML=TPL.map(function(t){return '<a class="ax-card" href="templates.html#gallery"><img src="templates/shots/'+t[0]+'.webp" alt=""><span class="t">'+t[1]+'</span><span class="ax-pill">Preview</span></a>';}).join('');
+  var real=[].slice.call(track.children),n=real.length,CL=2;
+  for(var i=0;i<CL;i++){var a=real[n-1-i].cloneNode(true),b=real[i].cloneNode(true);a.setAttribute('aria-hidden','true');b.setAttribute('aria-hidden','true');a.querySelectorAll('a').forEach(function(x){x.tabIndex=-1});b.querySelectorAll('a').forEach(function(x){x.tabIndex=-1});track.insertBefore(a,track.firstChild);track.appendChild(b);}
+  var all=[].slice.call(track.children),pos=CL,gap=13,sw=0,cw=0,vw=0,timer=null,playing=!reduce;
+  dots.innerHTML=real.map(function(s,k){return '<li><button type="button" role="tab" aria-label="'+s.getAttribute('aria-label')+'" aria-selected="false" data-k="'+k+'"></button></li>';}).join('');
+  var dbtn=[].slice.call(dots.querySelectorAll('button'));
+  function measure(){
+    vw=track.parentNode.clientWidth;
+    sw=vw<=734?vw-48:Math.min(Math.round(vw*0.727),1250);
+    cw=vw<=734?Math.round((vw-gap)/1.25):Math.round((vw-2*gap)/3);
+    track.parentNode.style.setProperty('--sw',sw+'px');track.parentNode.style.setProperty('--cw',cw+'px');
+  }
+  function place(anim){
+    track.style.transition=anim?'':'none';row.style.transition=anim?'':'none';
+    track.style.transform='translateX('+((vw-sw)/2-pos*(sw+gap))+'px)';
+    var k=((pos-CL)%n+n)%n,maxShift=Math.max(0,TPL.length*(cw+gap)-gap-vw);
+    row.style.transform='translateX('+(-Math.min(k*(cw+gap),maxShift))+'px)';
+    all.forEach(function(s,j){s.classList.toggle('on',j===pos)});
+    dbtn.forEach(function(d,j){d.setAttribute('aria-selected',j===k?'true':'false')});
+    if(!anim){void track.offsetWidth;track.style.transition='';row.style.transition='';}
+  }
+  function go(p){pos=p;place(true);}
+  track.addEventListener('transitionend',function(e){if(e.target!==track)return;if(pos>=n+CL){pos-=n;place(false);}else if(pos<CL){pos+=n;place(false);}});
+  function next(){go(pos+1)}
+  function start(){stop();if(playing)timer=setInterval(next,5000);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function setPlaying(v){playing=v;pp.innerHTML=v?PAUSE:PLAY;pp.setAttribute('aria-label',v?'Pause the gallery':'Play the gallery');v?start():stop();}
+  dbtn.forEach(function(d){d.addEventListener('click',function(){go(+d.dataset.k+CL);start();});});
+  pp.addEventListener('click',function(){setPlaying(!playing)});
+  all.forEach(function(s,j){s.addEventListener('click',function(e){if(j!==pos&&!e.target.closest('.ax-pill')){e.preventDefault();go(j);start();}});});
+  var vp=track.parentNode,sx=null,sy=0;
+  vp.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;},{passive:true});
+  vp.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-sy)){go(pos+(dx<0?1:-1));start();}sx=null;});
+  vp.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(pos+1);start();}if(e.key==='ArrowLeft'){go(pos-1);start();}});
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+  window.addEventListener('resize',function(){measure();place(false);});
+  measure();place(false);setPlaying(playing);
+
+  /* open the footnotes when a footnote number is tapped */
+  document.querySelectorAll('a[href="#fn1"]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector('.st-notes');if(d)d.open=true;});});
 })();
 </script>
 </body>

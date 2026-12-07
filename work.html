@@ -147,10 +147,11 @@
   .shot{width:100%;height:100%;background-size:cover;background-position:center top;background-repeat:no-repeat}
   .frame .shot{height:calc(100% - 22px)}
   .shot-gnab{background-image:url(assets/media/6fbea33af87e.jpg)}
-  .shot-gmdc{background-image:url(assets/media/5cbb216ea333.jpg)}
+  .shot-gmdc{background-image:url(assets/media/gmdc-2026.jpg)}
   .shot-pure-grenada{background-image:url(assets/media/1f27e0cf4f47.jpg)}
   .shot-maquillage-beauty{background-image:url(assets/media/61eca125e115.jpg)}
   .shot-kingj-taxi-tours{background-image:url(assets/media/a93332dca4aa.jpg)}
+  .shot-wjr-transport{background-image:url(assets/media/wjr-transport.jpg)}
   .frame .fc{height:calc(100% - 22px);display:grid;place-items:center;background:var(--art,linear-gradient(160deg,#fff,#e8e8ed));color:var(--ink-3);font-size:13px;letter-spacing:0}
   .poster{display:flex;gap:18px;align-items:flex-end;justify-content:center}
   .poster img{display:block;width:clamp(110px,19vw,250px);height:auto;border-radius:10px 10px 0 0;box-shadow:0 20px 50px rgba(0,0,0,.45);cursor:zoom-in}
@@ -249,6 +250,7 @@
   .cap .status.ongoing{background:rgba(48,209,88,.24);color:#6ee787}
   .cap .status.dev{background:rgba(41,151,255,.24);color:#7cc0ff}
   .cap .status.archived{background:rgba(255,69,58,.26);color:#ff8880}
+  .cap .status.completed{background:rgba(191,90,242,.26);color:#d9a6ff}
   .lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 64px 24px}
   .lightbox.open{display:flex}
   .lightbox img{max-width:100%;max-height:calc(100vh - 140px);border-radius:8px;object-fit:contain}
@@ -261,6 +263,7 @@
   .status.ongoing{background:rgba(40,200,64,.16);color:#1a7f2e}
   .status.archived{background:rgba(227,32,42,.12);color:#c81d26}
   .status.dev{background:rgba(0,113,227,.14);color:#0066cc}
+  .status.completed{background:rgba(175,82,222,.14);color:#8e3cc0}
   .tile.dark .status.dev{background:rgba(41,151,255,.2);color:#5aacff}
   .tile .status{margin-left:10px;font-size:12px;padding:4px 11px}
   .tile.dark .status.ongoing{background:rgba(48,209,88,.2);color:#4ee06a}
@@ -916,6 +919,7 @@ html{scroll-padding-top:100px}
         <button type="button" data-filter="graphic" aria-pressed="false">Graphic design</button>
         <button type="button" data-filter="ongoing" aria-pressed="false">Ongoing</button>
         <button type="button" data-filter="dev" aria-pressed="false">Continuous development</button>
+        <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
         <button type="button" data-filter="archived" aria-pressed="false">Archived</button>
       </div>
       </div>
@@ -927,7 +931,8 @@ html{scroll-padding-top:100px}
     </div>
     <div class="grid" id="grid">
       <a href="https://maquillagebeautytt.com" class="card" data-type="web" data-status="ongoing" target="_blank" rel="noopener"><div class="media"><div class="shot shot-maquillage-beauty bg"></div><div class="shot shot-maquillage-beauty fg"></div></div><div class="cap"><p class="type">Website</p><h3>Maquillage Beauty</h3><p>Beauty studio booking <span class="status ongoing">Ongoing</span></p></div></a>
-      <a href="https://ghosten22.github.io/kingtours/index.html" class="card" data-type="web" data-status="ongoing" target="_blank" rel="noopener"><div class="media"><div class="shot shot-kingj-taxi-tours bg"></div><div class="shot shot-kingj-taxi-tours fg"></div></div><div class="cap"><p class="type">Website</p><h3>King J's Taxi and Tours</h3><p>Transport and tours <span class="status ongoing">Ongoing</span></p></div></a>
+      <a href="https://ghosten22.github.io/kingtours/index.html" class="card" data-type="web" data-status="completed" target="_blank" rel="noopener"><div class="media"><div class="shot shot-kingj-taxi-tours bg"></div><div class="shot shot-kingj-taxi-tours fg"></div></div><div class="cap"><p class="type">Website</p><h3>King J's Taxi and Tours</h3><p>Transport and tours <span class="status completed">Completed</span></p></div></a>
+      <a href="https://wjrtransport.com" class="card" data-type="web" data-status="dev" target="_blank" rel="noopener"><div class="media"><div class="shot shot-wjr-transport bg"></div><div class="shot shot-wjr-transport fg"></div></div><div class="cap"><p class="type">Website</p><h3>WJR Taxi Tours and Auto Rentals</h3><p>Taxi, tours and car rentals <span class="status dev">Continuous development</span></p></div></a>
       <a href="https://gmdc.gd" class="card" data-type="web" data-status="dev" target="_blank" rel="noopener"><div class="media"><div class="shot shot-gmdc bg"></div><div class="shot shot-gmdc fg"></div></div><div class="cap"><p class="type">Website</p><h3>GMDC</h3><p>Professional regulator <span class="status dev">Continuous development</span></p></div></a>
       <a href="https://gta.azits.net" class="card" data-type="web" data-status="archived" target="_blank" rel="noopener"><div class="media"><div class="shot shot-pure-grenada bg"></div><div class="shot shot-pure-grenada fg"></div></div><div class="cap"><p class="type">Website</p><h3>Pure Grenada</h3><p>Tourism website <span class="status archived">Archived</span></p></div></a>
       <a href="https://accreditation.gd" class="card" data-type="web" data-status="dev" target="_blank" rel="noopener"><div class="media"><div class="shot shot-gnab bg"></div><div class="shot shot-gnab fg"></div></div><div class="cap"><p class="type">Website</p><h3>GNAB</h3><p>National accreditation board <span class="status dev">Continuous development</span></p></div></a>
@@ -1084,7 +1089,7 @@ html{scroll-padding-top:100px}
   menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.setAttribute('aria-label',o?'Close menu':'Open menu');});
   document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);}));
   const buttons=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('#grid .card');
-  const STATUSES=['ongoing','dev','archived'];
+  const STATUSES=['ongoing','dev','completed','archived'];
   let workUpd=null;
   function applyFilter(f){buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===f));cards.forEach(c=>c.hidden=!(f==='all'||(STATUSES.includes(f)?c.dataset.status===f:c.dataset.type===f)));
     const g=document.getElementById('grid');if(g)g.scrollLeft=0;if(workUpd)workUpd();}
